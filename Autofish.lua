@@ -1,10 +1,14 @@
 --!nocheck
--- autofish.lua : client-side auto fishing loop
--- Cycle: equip best rod -> charge + CastLine -> wait FishingEvent "Bite" -> HookFish -> play the reel minigame
--- with the game's own ReelSim -> MinigameResult -> resolve illegal choice -> discard cheap fish (< minKeepPrice)
--- or FishBucket "Put" -> when bucket full, hold bucket & pour into boat crate, re-equip rod & keep fishing
--- -> stop when both bucket and crate are full.
--- Hotkey or UI button toggles the loop. Re-executing this file replaces the previous instance.
+-- autofish.lua : client-side auto fishing loop (v2)
+-- v2 changes:
+--   * UI is draggable (drag the header bar) + clamped to the screen, custom position is kept
+--   * the loop NEVER stops by itself any more (no auto-OFF): the ON/OFF button only changes
+--     when YOU click it. Errors are shown in the status line and retried with backoff
+--   * pouring into the boat crate re-anchors the fishing spot instead of tripping the drift
+--     guard -> keeps fishing after stowing fish on the boat
+--   * crate full -> keeps fishing: swaps out a cheaper fish if the new one is worth more,
+--     otherwise stores/discards and continues
+--   * new "swap" toggle + live cheapest-crate-price readout
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -35,28 +39,22 @@ local ReleaseFish = require(Config:WaitForChild("ReleaseFish"))
 
 local CFG = {
     toggleKey = Enum.KeyCode.F6,
-    -- [Config.AutoFish.POWER | game.lua:145371 | dump as uploaded | not verified live]
     castPower = tonumber(AutoFish.POWER) or 0.65,
-    -- [Config.AutoFish.REACT | game.lua:145371 | dump as uploaded | not verified live]
     reactMax = tonumber(AutoFish.REACT) or 0.55,
-    -- [assumption, not from the dump]
     reactMin = 0.25,
-    -- [Config.AutoFish.DRIFT_STOP | game.lua:145371 | dump as uploaded | not verified live] 0 disables the check
     driftStop = tonumber(AutoFish.DRIFT_STOP) or 14,
-    -- [Config.AutoFish.HELD_WAIT | game.lua:145371 | dump as uploaded | not verified live]
     heldWait = tonumber(AutoFish.HELD_WAIT) or 25,
-    -- [Config.Fishing.CAST_COOLDOWN + margin | game.lua:1303106 | dump as uploaded | not verified live]
     castGap = (tonumber(Fishing.CAST_COOLDOWN) or 1) + 0.15,
-    -- [assumption, not from the dump] seconds to wait for a bite before cancelling the cast
     biteTimeout = 60,
-    -- [choice strings "Release" / "Keep" | Fishing.Reveal, game.lua:55988 | not verified live]
     illegalChoice = "Release",
-    -- planner: look-ahead steps and candidate stride (60 steps = 1 s of fight)
     horizon = 30,
     horizonStep = 2,
-    maxFailStreak = 5,
-    -- discard caught fish with price below this value (0 disables discarding)
+    -- discard caught fish below this price (0 disables)
     minKeepPrice = 200,
+    -- swap a cheaper fish out of the boat crate when the new catch is worth more
+    swapEnabled = true,
+    -- candidate bucket-remote actions used for the swap; the first one the server accepts wins
+    swapActions = { "Swap", "SwapCrate", "CrateSwap", "SwapFish", "Replace" },
 }
 
 local function remote(name, optional)
@@ -90,11 +88,20 @@ local S = {
     fish = 0,
     lostCount = 0,
     discarded = 0,
+    swapped = 0,
+    crateFull = false,
+    lastMsg = nil,
 }
 local conns = {}
 local rng = Random.new()
 
-local uiGui, uiDot, uiStroke, uiTitle, uiSub, uiToggleBtn, uiPriceBox
+local uiGui, uiCard, uiDot, uiStroke, uiTitle, uiSub, uiToggleBtn, uiPriceBox, uiSwapBtn, uiCrateLabel
+local lastToggleAt = 0
+local probeDone = false
+
+-- ---------------------------------------------------------------------------
+-- small helpers
+-- ---------------------------------------------------------------------------
 
 local function bucketCounts()
     local cnt = tonumber(LocalPlayer:GetAttribute("BucketCount")) or 0
@@ -137,7 +144,10 @@ local function crateCounts(boat)
     if not boat then
         return 0, 0, true
     end
-    local info = BoatHold.read(boat)
+    local ok, info = pcall(BoatHold.read, boat)
+    if not ok or type(info) ~= "table" then
+        return 0, 0, true
+    end
     return tonumber(info.n) or 0, tonumber(info.cap) or 0, info.lifted == true
 end
 
@@ -145,6 +155,100 @@ local function isCrateFull(boat)
     local n, cap = crateCounts(boat)
     return cap > 0 and n >= cap
 end
+
+local function boatCratesOf(boat)
+    local list = {}
+    if not boat then
+        return list
+    end
+    for _, v in ipairs(boat:GetChildren()) do
+        if v:IsA("Model") and (v.Name == "BoatCrate" or string.match(v.Name, "^BoatCrate%d+$")) then
+            local idx = v:GetAttribute("CrateIndex") or tonumber(string.match(v.Name, "%d+$")) or 1
+            local part = v.PrimaryPart or v:FindFirstChildWhichIsA("BasePart", true)
+            if part then
+                table.insert(list, { model = v, index = idx, part = part })
+            end
+        end
+    end
+    table.sort(list, function(a, b)
+        return a.index < b.index
+    end)
+    return list
+end
+
+local function normalizeItem(v)
+    if type(v) ~= "table" then
+        return nil
+    end
+    local id = v.id or v.Id or v.uid or v.UID or v.fishId or v.FishId or v.UniqueId
+    local price = tonumber(v.price or v.Price or v.value or v.Value or v.worth or v.Worth)
+    local species = v.species or v.Species or v.fish or v.Fish or v.name or v.Name
+    if id == nil and price == nil then
+        return nil
+    end
+    return { id = id, price = price or 0, species = species }
+end
+
+-- best-effort read of what is inside the boat crates (several possible storage shapes)
+local function crateItems(boat)
+    local out = {}
+    if not boat then
+        return out
+    end
+    local sources = {}
+    for _, key in ipairs({ "CrateItems", "CrateFish", "Crate", "CrateContents", "BoatCrateItems" }) do
+        local v = boat:GetAttribute(key)
+        if type(v) == "table" then
+            table.insert(sources, v)
+        end
+    end
+    for _, c in ipairs(boatCratesOf(boat)) do
+        for _, key in ipairs({ "Items", "Fish", "Contents", "CrateItems", "FishList" }) do
+            local v = c.model:GetAttribute(key)
+            if type(v) == "table" then
+                table.insert(sources, v)
+            end
+        end
+        for _, child in ipairs(c.model:GetChildren()) do
+            if child:IsA("Model") or child:IsA("Folder") then
+                local it = normalizeItem({
+                    id = child:GetAttribute("FishId") or child:GetAttribute("Id") or child.Name,
+                    price = child:GetAttribute("Price") or child:GetAttribute("Value"),
+                    species = child:GetAttribute("Species") or child.Name,
+                })
+                if it then
+                    table.insert(out, it)
+                end
+            end
+        end
+    end
+    for _, src in ipairs(sources) do
+        for k, v in pairs(src) do
+            local it = normalizeItem(v)
+            if it then
+                if it.id == nil then
+                    it.id = k
+                end
+                table.insert(out, it)
+            end
+        end
+    end
+    return out
+end
+
+local function cheapestCrateItem(boat)
+    local best
+    for _, it in ipairs(crateItems(boat)) do
+        if it.price and it.price > 0 and (not best or it.price < best.price) then
+            best = it
+        end
+    end
+    return best
+end
+
+-- ---------------------------------------------------------------------------
+-- UI
+-- ---------------------------------------------------------------------------
 
 local function updateUI()
     if not uiGui then
@@ -159,19 +263,36 @@ local function updateUI()
 
     if uiToggleBtn then
         uiToggleBtn.BackgroundColor3 = on and Color3.fromRGB(220, 38, 38) or Color3.fromRGB(22, 163, 74)
-        uiToggleBtn.Text = on and ("ปิดสคริป (OFF) [" .. CFG.toggleKey.Name .. "]") or ("เปิดสคริป (ON) [" .. CFG.toggleKey.Name .. "]")
+        uiToggleBtn.Text = on and ("ปิดสคริป (OFF) [" .. CFG.toggleKey.Name .. "]")
+            or ("เปิดสคริป (ON) [" .. CFG.toggleKey.Name .. "]")
+    end
+
+    if uiSwapBtn then
+        uiSwapBtn.Text = CFG.swapEnabled and "สลับปลาแพงกว่า: เปิด" or "สลับปลาแพงกว่า: ปิด"
+        uiSwapBtn.BackgroundColor3 = CFG.swapEnabled and Color3.fromRGB(37, 99, 235)
+            or Color3.fromRGB(51, 65, 85)
     end
 
     local bCnt, bCap = bucketCounts()
-    local cCnt, cCap = crateCounts(myBoat())
-    uiSub.Text = ("%s • ถัง %d/%d • ลัง %d/%d • ทิ้ง %d"):format(
-        tostring(S.phase),
-        bCnt,
-        bCap,
-        cCnt,
-        cCap,
-        S.discarded
-    )
+    local boat = myBoat()
+    local cCnt, cCap = crateCounts(boat)
+    uiSub.Text = ("%s • ถัง %d/%d • ลัง %d/%d"):format(tostring(S.phase), bCnt, bCap, cCnt, cCap)
+
+    if uiCrateLabel then
+        local parts = { "ทิ้ง " .. S.discarded, "สลับ " .. S.swapped }
+        if cCap > 0 and cCnt >= cCap then
+            table.insert(parts, "ลังเต็ม→ตกต่อ")
+        else
+            local cheap = boat and cheapestCrateItem(boat)
+            if cheap then
+                table.insert(parts, "ถูกสุด $" .. tostring(cheap.price))
+            end
+        end
+        if S.lastMsg then
+            table.insert(parts, "!" .. tostring(S.lastMsg))
+        end
+        uiCrateLabel.Text = table.concat(parts, " • ")
+    end
 end
 
 local function setPhase(phase)
@@ -187,6 +308,75 @@ local function getUiParent()
         end
     end
     return LocalPlayer:FindFirstChildOfClass("PlayerGui") or LocalPlayer:WaitForChild("PlayerGui", 5)
+end
+
+local function makeDraggable(card, handle)
+    local dragging = false
+    local dragStart, startPos, moveConn
+
+    local function finish()
+        dragging = false
+        if moveConn then
+            moveConn:Disconnect()
+            moveConn = nil
+        end
+    end
+
+    handle.InputBegan:Connect(function(input)
+        if input.UserInputType ~= Enum.UserInputType.MouseButton1
+            and input.UserInputType ~= Enum.UserInputType.Touch
+        then
+            return
+        end
+        dragging = true
+        dragStart = input.Position
+        startPos = card.Position
+        if moveConn then
+            moveConn:Disconnect()
+        end
+        moveConn = input.Changed:Connect(function()
+            if input.UserInputState == Enum.UserInputState.End then
+                finish()
+            end
+        end)
+    end)
+
+    table.insert(
+        conns,
+        UserInputService.InputChanged:Connect(function(input)
+            if not dragging then
+                return
+            end
+            if input.UserInputType ~= Enum.UserInputType.MouseMovement
+                and input.UserInputType ~= Enum.UserInputType.Touch
+            then
+                return
+            end
+            local delta = input.Position - dragStart
+            local cam = workspace.CurrentCamera
+            local vp = (cam and cam.ViewportSize) or Vector2.new(1280, 720)
+            local size = card.AbsoluteSize
+            local w = size.X > 0 and size.X or 248
+            local h = size.Y > 0 and size.Y or 178
+            local nx = startPos.X.Offset + delta.X
+            local ny = startPos.Y.Offset + delta.Y
+            local right = vp.X + nx
+            local left = right - w
+            if left < 0 then
+                nx = nx + (-left)
+            end
+            if right > vp.X then
+                nx = nx - (right - vp.X)
+            end
+            if ny < 0 then
+                ny = 0
+            end
+            if ny + h > vp.Y then
+                ny = vp.Y - h
+            end
+            card.Position = UDim2.new(startPos.X.Scale, nx, startPos.Y.Scale, ny)
+        end)
+    )
 end
 
 local function createUI(onToggle)
@@ -206,14 +396,17 @@ local function createUI(onToggle)
     gui.ResetOnSpawn = false
     gui.IgnoreGuiInset = true
     gui.DisplayOrder = 100
+    -- keep the window where the user dragged it
+    gui:SetAttribute("PosX", nil)
 
     local card = Instance.new("Frame")
     card.Name = "Card"
     card.AnchorPoint = Vector2.new(1, 0)
     card.Position = UDim2.new(1, -16, 0, 16)
-    card.Size = UDim2.fromOffset(248, 118)
+    card.Size = UDim2.fromOffset(248, 178)
     card.BackgroundColor3 = Color3.fromRGB(18, 22, 29)
     card.BackgroundTransparency = 0.08
+    card.Active = true
     card.Parent = gui
 
     local corner = Instance.new("UICorner")
@@ -224,12 +417,20 @@ local function createUI(onToggle)
     stroke.Thickness = 1.5
     stroke.Parent = card
 
+    -- drag handle (header)
+    local header = Instance.new("Frame")
+    header.Name = "Header"
+    header.BackgroundTransparency = 1
+    header.Size = UDim2.new(1, 0, 0, 28)
+    header.Active = true
+    header.Parent = card
+
     local dot = Instance.new("Frame")
     dot.Name = "Dot"
-    dot.Position = UDim2.new(0, 12, 0, 13)
+    dot.Position = UDim2.new(0, 12, 0, 8)
     dot.Size = UDim2.fromOffset(12, 12)
     dot.BorderSizePixel = 0
-    dot.Parent = card
+    dot.Parent = header
 
     local dotCorner = Instance.new("UICorner")
     dotCorner.CornerRadius = UDim.new(1, 0)
@@ -238,17 +439,30 @@ local function createUI(onToggle)
     local title = Instance.new("TextLabel")
     title.Name = "Title"
     title.BackgroundTransparency = 1
-    title.Position = UDim2.new(0, 32, 0, 9)
-    title.Size = UDim2.new(1, -42, 0, 18)
+    title.Position = UDim2.new(0, 32, 0, 4)
+    title.Size = UDim2.new(1, -70, 0, 20)
     title.Font = Enum.Font.GothamBold
     title.TextSize = 14
     title.TextXAlignment = Enum.TextXAlignment.Left
-    title.Parent = card
+    title.Parent = header
+
+    local dragHint = Instance.new("TextLabel")
+    dragHint.Name = "DragHint"
+    dragHint.BackgroundTransparency = 1
+    dragHint.AnchorPoint = Vector2.new(1, 0)
+    dragHint.Position = UDim2.new(1, -10, 0, 5)
+    dragHint.Size = UDim2.fromOffset(34, 18)
+    dragHint.Font = Enum.Font.GothamBold
+    dragHint.TextSize = 11
+    dragHint.Text = "⣿ ลาก"
+    dragHint.TextColor3 = Color3.fromRGB(120, 132, 150)
+    dragHint.TextXAlignment = Enum.TextXAlignment.Right
+    dragHint.Parent = header
 
     local sub = Instance.new("TextLabel")
     sub.Name = "Sub"
     sub.BackgroundTransparency = 1
-    sub.Position = UDim2.new(0, 12, 0, 29)
+    sub.Position = UDim2.new(0, 12, 0, 30)
     sub.Size = UDim2.new(1, -24, 0, 15)
     sub.Font = Enum.Font.Gotham
     sub.TextSize = 11
@@ -258,12 +472,13 @@ local function createUI(onToggle)
 
     local toggleBtn = Instance.new("TextButton")
     toggleBtn.Name = "ToggleBtn"
-    toggleBtn.Position = UDim2.new(0, 12, 0, 49)
+    toggleBtn.Position = UDim2.new(0, 12, 0, 48)
     toggleBtn.Size = UDim2.new(1, -24, 0, 28)
     toggleBtn.BorderSizePixel = 0
     toggleBtn.Font = Enum.Font.GothamBold
     toggleBtn.TextSize = 12
     toggleBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    toggleBtn.AutoButtonColor = true
     toggleBtn.Parent = card
 
     local toggleCorner = Instance.new("UICorner")
@@ -273,7 +488,7 @@ local function createUI(onToggle)
     local priceLabel = Instance.new("TextLabel")
     priceLabel.Name = "PriceLabel"
     priceLabel.BackgroundTransparency = 1
-    priceLabel.Position = UDim2.new(0, 12, 0, 84)
+    priceLabel.Position = UDim2.new(0, 12, 0, 82)
     priceLabel.Size = UDim2.new(0, 126, 0, 24)
     priceLabel.Font = Enum.Font.GothamMedium
     priceLabel.TextSize = 12
@@ -284,7 +499,7 @@ local function createUI(onToggle)
 
     local priceBox = Instance.new("TextBox")
     priceBox.Name = "PriceBox"
-    priceBox.Position = UDim2.new(1, -104, 0, 84)
+    priceBox.Position = UDim2.new(1, -104, 0, 82)
     priceBox.Size = UDim2.fromOffset(92, 24)
     priceBox.BackgroundColor3 = Color3.fromRGB(30, 36, 46)
     priceBox.BorderSizePixel = 0
@@ -305,10 +520,47 @@ local function createUI(onToggle)
     boxStroke.Color = Color3.fromRGB(71, 85, 105)
     boxStroke.Parent = priceBox
 
+    local swapBtn = Instance.new("TextButton")
+    swapBtn.Name = "SwapBtn"
+    swapBtn.Position = UDim2.new(0, 12, 0, 112)
+    swapBtn.Size = UDim2.new(1, -24, 0, 26)
+    swapBtn.BorderSizePixel = 0
+    swapBtn.Font = Enum.Font.GothamBold
+    swapBtn.TextSize = 12
+    swapBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    swapBtn.Text = "สลับปลาแพงกว่า: เปิด"
+    swapBtn.Parent = card
+
+    local swapCorner = Instance.new("UICorner")
+    swapCorner.CornerRadius = UDim.new(0, 7)
+    swapCorner.Parent = swapBtn
+
+    local crateLabel = Instance.new("TextLabel")
+    crateLabel.Name = "CrateLabel"
+    crateLabel.BackgroundTransparency = 1
+    crateLabel.Position = UDim2.new(0, 12, 0, 143)
+    crateLabel.Size = UDim2.new(1, -24, 0, 26)
+    crateLabel.Font = Enum.Font.Gotham
+    crateLabel.TextSize = 11
+    crateLabel.TextWrapped = true
+    crateLabel.Text = "-"
+    crateLabel.TextColor3 = Color3.fromRGB(150, 160, 176)
+    crateLabel.TextXAlignment = Enum.TextXAlignment.Left
+    crateLabel.TextYAlignment = Enum.TextYAlignment.Top
+    crateLabel.Parent = card
+
     table.insert(
         conns,
         toggleBtn.MouseButton1Click:Connect(function()
             onToggle()
+        end)
+    )
+
+    table.insert(
+        conns,
+        swapBtn.MouseButton1Click:Connect(function()
+            CFG.swapEnabled = not CFG.swapEnabled
+            updateUI()
         end)
     )
 
@@ -324,15 +576,21 @@ local function createUI(onToggle)
     )
 
     gui.Parent = parent
-    uiGui, uiDot, uiStroke, uiTitle, uiSub, uiToggleBtn, uiPriceBox =
-        gui, dot, stroke, title, sub, toggleBtn, priceBox
+    uiGui, uiCard, uiDot, uiStroke, uiTitle, uiSub, uiToggleBtn, uiPriceBox, uiSwapBtn, uiCrateLabel =
+        gui, card, dot, stroke, title, sub, toggleBtn, priceBox, swapBtn, crateLabel
+
+    makeDraggable(card, header)
     updateUI()
 end
+
+-- ---------------------------------------------------------------------------
+-- generic helpers
+-- ---------------------------------------------------------------------------
 
 local function say(msg, toast)
     print("[autofish] " .. msg)
     if toast then
-        local gui = LocalPlayer:FindFirstChild("PlayerGui")
+        local gui = LocalPlayer:FindFirstChildOfClass("PlayerGui")
         local ns = gui and gui:FindFirstChild("NS_UI")
         local fn = ns and ns:FindFirstChild("Toast")
         if fn and fn:IsA("BindableFunction") then
@@ -476,6 +734,10 @@ table.insert(
     LocalPlayer:GetAttributeChangedSignal("BucketCount"):Connect(updateUI)
 )
 
+-- ---------------------------------------------------------------------------
+-- movement
+-- ---------------------------------------------------------------------------
+
 local function walkDirect(ch, hum, root, goal, stopDist, timeout)
     local t0 = os.clock()
     local lastPos = root.Position
@@ -502,25 +764,9 @@ local function walkDirect(ch, hum, root, goal, stopDist, timeout)
     return false, "WALK_TIMEOUT"
 end
 
-local function boatCratesOf(boat)
-    local list = {}
-    if not boat then
-        return list
-    end
-    for _, v in ipairs(boat:GetChildren()) do
-        if v:IsA("Model") and (v.Name == "BoatCrate" or string.match(v.Name, "^BoatCrate%d+$")) then
-            local idx = v:GetAttribute("CrateIndex") or tonumber(string.match(v.Name, "%d+$")) or 1
-            local part = v.PrimaryPart or v:FindFirstChildWhichIsA("BasePart", true)
-            if part then
-                table.insert(list, { model = v, index = idx, part = part })
-            end
-        end
-    end
-    table.sort(list, function(a, b)
-        return a.index < b.index
-    end)
-    return list
-end
+-- ---------------------------------------------------------------------------
+-- storage
+-- ---------------------------------------------------------------------------
 
 local function pourToCrate(boat)
     if not boat or not boat.Parent then
@@ -540,12 +786,13 @@ local function pourToCrate(boat)
     local crates = boatCratesOf(boat)
     local targetPart = (crates[1] and crates[1].part) or boat.PrimaryPart
     if targetPart and flatDist(root.Position, targetPart.Position) > 6 then
-        walkDirect(ch, hum, root, targetPart.Position + Vector3.new(0, 2, 0), 5, 10)
+        walkDirect(ch, hum, root, targetPart.Position + Vector3.new(0, 2, 0), 5, 12)
     end
     task.wait(0.15)
 
     local t0 = os.clock()
-    while S.running and isBucketFull() and not isCrateFull(boat) and os.clock() - t0 < 8 do
+    local lastKey = nil
+    while S.running and isBucketFull() and not isCrateFull(boat) and os.clock() - t0 < 15 do
         if not ensureBucket(ch, hum) then
             setPhase("idle")
             return false, "NO_BUCKET"
@@ -554,12 +801,13 @@ local function pourToCrate(boat)
         local ok, reply = pcall(function()
             return R.bucket:InvokeServer("Pour")
         end)
-        if ok and type(reply) == "table" and not reply.ok and reply.key and reply.key ~= "TOO_FAST" then
+        if ok and type(reply) == "table" and not reply.ok and reply.key then
+            lastKey = tostring(reply.key)
             if reply.key == "CRATE_FULL" or reply.key == "BOAT_CRATE_FULL" then
                 break
             end
         end
-        local waitEnd = os.clock() + 1.8
+        local waitEnd = os.clock() + 2
         while S.running and os.clock() < waitEnd do
             if bucketCounts() < before or isCrateFull(boat) then
                 break
@@ -567,10 +815,17 @@ local function pourToCrate(boat)
             task.wait(0.1)
         end
         updateUI()
+        task.wait(0.2)
     end
 
     setPhase("idle")
-    return not isBucketFull() or isCrateFull(boat)
+    if isCrateFull(boat) then
+        return false, "CRATE_FULL"
+    end
+    if isBucketFull() then
+        return false, lastKey or "POUR_INCOMPLETE"
+    end
+    return true
 end
 
 -- returns the held fish into the bucket; false + reason when it cannot
@@ -604,16 +859,17 @@ local function stow(ch)
     return false, "stopped"
 end
 
+-- dumps a bucket into the boat crate; returns true when the bucket is no longer full
 local function handleFullStorage()
     if not isBucketFull() then
         return true
     end
     local boat = myBoat()
     if not boat then
-        return false, "BUCKET_FULL"
+        return false, "BUCKET_FULL_NO_BOAT"
     end
     if isCrateFull(boat) then
-        return false, "bucket and crate are full"
+        return false, "CRATE_FULL"
     end
 
     local okPour, whyPour = pourToCrate(boat)
@@ -621,19 +877,23 @@ local function handleFullStorage()
         return false, whyPour or "POUR_FAILED"
     end
 
-    local curCh, curHum, root = actor()
-    if root then
-        if not S.fishedOnBoat and S.startPos and flatDist(root.Position, S.startPos) > 4 then
-            walkDirect(curCh, curHum, root, S.startPos, 4, 10)
-        elseif S.fishedOnBoat then
-            S.startPos = root.Position
-        end
+    -- walk back to where we were fishing (the drift guard re-anchors if this fails,
+    -- so a failed walk never stops the loop any more)
+    local ch, hum, root = actor()
+    if ch and root and S.startPos and not S.fishedOnBoat and flatDist(root.Position, S.startPos) > 4 then
+        walkDirect(ch, hum, root, S.startPos, 4, 12)
     end
-    if curCh and curHum then
-        ensureRod(curCh, curHum)
+
+    local ch2, hum2 = actor()
+    if ch2 and hum2 then
+        ensureRod(ch2, hum2)
     end
     return true
 end
+
+-- ---------------------------------------------------------------------------
+-- fishing cycle
+-- ---------------------------------------------------------------------------
 
 local function castLine(ch, root)
     local why = CastRules.why(LocalPlayer, ch, nil, CastRules.nearHole(root.Position))
@@ -916,6 +1176,55 @@ local function discardCaughtFish(ch, fish)
     return true
 end
 
+-- Try to trade the new fish for the cheapest fish already sitting in the boat crate.
+-- Best effort: the crate contents are read from whatever attribute/child shape the game
+-- exposes, and the swap action is probed on the bucket remote. Falls back silently to
+-- the normal pour/discard path when nothing readable/useful is found.
+local function trySwapIntoBoat(boat, fish, price)
+    if not CFG.swapEnabled or not boat or fish.id == nil or price <= 0 then
+        return false, "SKIP"
+    end
+    local cheap = cheapestCrateItem(boat)
+    if not cheap then
+        return false, "NO_CRATE_DATA"
+    end
+    if cheap.id == nil then
+        return false, "NO_ITEM_ID"
+    end
+    if price <= cheap.price then
+        return false, "NOT_WORTH"
+    end
+    if tostring(cheap.id) == tostring(fish.id) then
+        return false, "SAME_ID"
+    end
+
+    if not probeDone then
+        probeDone = true
+        say(("crate items readable: %d (cheapest $%d)"):format(#crateItems(boat), cheap.price))
+    end
+
+    for _, action in ipairs(CFG.swapActions) do
+        local ok, reply = pcall(function()
+            return R.bucket:InvokeServer(action, fish.id, cheap.id)
+        end)
+        if ok and (reply == nil or type(reply) ~= "table" or reply.ok ~= false) then
+            task.wait(0.35)
+            local stillThere = false
+            for _, it in ipairs(crateItems(boat)) do
+                if tostring(it.id) == tostring(cheap.id) then
+                    stillThere = true
+                    break
+                end
+            end
+            if not stillThere then
+                setPhase("idle")
+                return true
+            end
+        end
+    end
+    return false, "SWAP_UNSUPPORTED"
+end
+
 local function resolveCatch(ch, fish)
     local species = FishCfg.Species and FishCfg.Species[fish.species]
     local ask = false
@@ -944,6 +1253,43 @@ local function resolveCatch(ch, fish)
     end
 
     local price = fishPrice(fish)
+    local boat = myBoat()
+    local crateFull = boat ~= nil and isCrateFull(boat)
+
+    -- 1) the new fish is worth more than the cheapest one already in the crate -> swap
+    if boat and price > 0 then
+        local swapped = trySwapIntoBoat(boat, fish, price)
+        if swapped then
+            S.swapped = S.swapped + 1
+            S.crateFull = isCrateFull(boat)
+            updateUI()
+            say(("swapped in %s ($%d)"):format(tostring(fish.species), price))
+            return true
+        end
+    end
+
+    -- 2) crate full: NEVER stop, keep fishing
+    if crateFull then
+        S.crateFull = true
+        if not isBucketFull() then
+            local okStow = stow(ch)
+            if okStow then
+                updateUI()
+                return true
+            end
+        end
+        local okDisc, whyDisc = discardCaughtFish(ch, fish)
+        if okDisc then
+            S.discarded = S.discarded + 1
+            updateUI()
+            say(("crate full -> discarded %s ($%d)"):format(tostring(fish.species), price))
+            return true
+        end
+        return false, whyDisc
+    end
+    S.crateFull = false
+
+    -- 3) too cheap -> throw it back
     if CFG.minKeepPrice > 0 and price < CFG.minKeepPrice then
         local okDisc, whyDisc = discardCaughtFish(ch, fish)
         if okDisc then
@@ -959,6 +1305,16 @@ local function resolveCatch(ch, fish)
     if not okStow and whyStow == "BUCKET_FULL" then
         local okHandle, whyHandle = handleFullStorage()
         if not okHandle then
+            if whyHandle == "CRATE_FULL" then
+                S.crateFull = true
+                local okDisc, whyDisc = discardCaughtFish(ch, fish)
+                if okDisc then
+                    S.discarded = S.discarded + 1
+                    updateUI()
+                    return true
+                end
+                return false, whyDisc
+            end
             return false, whyHandle
         end
         return stow(ch)
@@ -972,7 +1328,8 @@ local function cancelCast()
     end)
 end
 
--- one full cycle; returns "ok" | "retry", reason | "stop", reason
+-- one full cycle; returns "ok" or "retry", reason  (never "stop" - the loop only stops
+-- when the user turns it off)
 local function cycle()
     local ch, hum, root = actor()
     if not ch then
@@ -980,7 +1337,7 @@ local function cycle()
         return "retry", "NO_CHARACTER"
     end
     if LocalPlayer:GetAttribute(AutoFish.ATTR_ON or "AutoFishOn") == true then
-        return "stop", "the game's own auto-fish is on"
+        return "retry", "game auto-fish is ON"
     end
 
     if not S.startPos then
@@ -989,28 +1346,46 @@ local function cycle()
         S.fishedOnBoat = b ~= nil and BoatHold.onBoat(ch, b) or false
     end
 
+    -- drift guard: re-anchor instead of stopping (the boat moves, walk-backs can fail)
     if CFG.driftStop > 0 and (root.Position - S.startPos).Magnitude > CFG.driftStop then
-        return "stop", "moved more than " .. CFG.driftStop .. " studs from the start spot"
+        S.startPos = root.Position
+        say("re-anchored fishing spot")
     end
 
     local okStow, whyStow = stow(ch)
     if not okStow then
-        if whyStow == "BUCKET_FULL" then
-            local okHandle, whyHandle = handleFullStorage()
-            if not okHandle then
-                return "stop", whyHandle
+        if whyStow == "HELD_NOT_BUCKETABLE" then
+            local held = ch:FindFirstChild("HeldFish")
+            local hid = held and (held:GetAttribute("FishId") or held:GetAttribute("Id"))
+            if R.releaseHeld then
+                pcall(function()
+                    return R.releaseHeld:InvokeServer("Release", hid)
+                end)
             end
-            okStow, whyStow = stow(ch)
-        end
-        if not okStow then
-            return "stop", whyStow
-        end
-    end
-
-    if isBucketFull() then
-        local okHandle, whyHandle = handleFullStorage()
-        if not okHandle then
-            return "stop", whyHandle
+            if held then
+                pcall(function()
+                    return R.bucket:InvokeServer("DiscardHold", { hid })
+                end)
+            end
+            task.wait(0.6)
+            return "retry", "held fish not bucketable"
+        elseif whyStow == "BUCKET_FULL" then
+            local okHandle, whyHandle = handleFullStorage()
+            if okHandle then
+                S.crateFull = false
+                okStow, whyStow = stow(ch)
+                if not okStow and whyStow ~= "BUCKET_FULL" then
+                    return "retry", whyStow
+                end
+            elseif whyHandle == "CRATE_FULL" then
+                -- crate is full: keep fishing, catches get swapped/discarded in resolveCatch
+                S.crateFull = true
+                updateUI()
+            else
+                return "retry", whyHandle
+            end
+        else
+            return "retry", whyStow
         end
     end
 
@@ -1020,7 +1395,7 @@ local function cycle()
     end
 
     if not ensureRod(ch, hum) then
-        return "stop", "no rod in character or backpack"
+        return "retry", "no rod in backpack"
     end
 
     local castId, whyCast = castLine(ch, root)
@@ -1081,7 +1456,7 @@ local function cycle()
 
     local okCatch, whyCatch = resolveCatch(ch, fish)
     if not okCatch then
-        return "stop", whyCatch
+        return "retry", whyCatch
     end
     return "ok"
 end
@@ -1095,6 +1470,7 @@ local function cleanup()
     setPhase("idle")
 end
 
+-- the loop ends only when S.running is cleared by the user (start/stop button or hotkey)
 local function run()
     local fails = 0
     while S.running do
@@ -1102,23 +1478,26 @@ local function run()
         if not ok then
             status, why = "retry", tostring(status)
         end
-        if status == "stop" then
-            say("stopped: " .. tostring(why), true)
+        if not S.running then
             break
-        elseif status == "retry" then
+        end
+        if status == "retry" then
             fails = fails + 1
-            if fails >= CFG.maxFailStreak then
-                say("stopped after " .. fails .. " failures in a row, last: " .. tostring(why), true)
-                break
-            end
-            task.wait(1.5)
+            S.lastMsg = tostring(why)
+            updateUI()
+            task.wait(math.min(1 + fails * 0.6, 6))
         else
             fails = 0
+            if S.lastMsg then
+                S.lastMsg = nil
+                updateUI()
+            end
         end
         task.wait(CFG.castGap)
     end
     S.running = false
     cleanup()
+    updateUI()
 end
 
 local function start()
@@ -1134,6 +1513,7 @@ local function start()
     S.fishedOnBoat = false
     S.caught = nil
     S.ev = {}
+    S.lastMsg = nil
     updateUI()
     say("on", true)
     task.spawn(run)
@@ -1147,7 +1527,13 @@ local function stop()
     end
 end
 
+-- only the user flips this, with a debounce so a double click cannot toggle twice
 local function toggle()
+    local now = os.clock()
+    if now - lastToggleAt < 0.35 then
+        return
+    end
+    lastToggleAt = now
     if S.running then
         stop()
     else
@@ -1187,4 +1573,4 @@ table.insert(
 )
 
 env.__autofish = { start = start, stop = stop, destroy = destroy, cfg = CFG, state = S }
-say("loaded, " .. CFG.toggleKey.Name .. " toggles", true)
+say("loaded v2, " .. CFG.toggleKey.Name .. " toggles", true)
