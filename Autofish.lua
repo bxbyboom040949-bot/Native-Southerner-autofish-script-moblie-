@@ -1,2 +1,1693 @@
-local oIOIli={}do local lI0i0l={{184,212,201,225,205,218,219},{186,205,216,212,209,203,201,220,205,204,187,220,215,218,201,207,205},{186,221,214,187,205,218,222,209,203,205},{189,219,205,218,177,214,216,221,220,187,205,218,222,209,203,205},{206,221,214,203,220,209,215,214},{187,208,201,218,205,204},{171,215,214,206,209,207},{186,205,213,215,220,205,219},{186,205,205,212,187,209,213},{171,201,219,220,186,221,212,205,219},{170,215,201,220,176,215,212,204},{174,209,219,208,181,201,220,208},{186,205,212,205,201,219,205,186,221,212,205,219},{174,209,219,208,209,214,207},{174,209,219,208},{169,221,220,215,174,209,219,208},{170,215,201,220},{186,205,212,205,201,219,205,174,209,219,208},{186,205,212,205,201,219,205},{187,223,201,216},{187,223,201,216,171,218,201,220,205},{171,218,201,220,205,187,223,201,216},{187,223,201,216,174,209,219,208},{186,205,216,212,201,203,205},{201,221,220,215,206,209,219,208,162,136,213,209,219,219,209,214,207,136,218,205,213,215,220,205,136},{171,201,219,220,180,209,214,205},{176,215,215,211,174,209,219,208},{181,209,214,209,207,201,213,205,186,205,219,221,212,220},{171,201,214,203,205,212,171,201,219,220},{174,209,219,208,171,208,201,218,207,205},{174,209,219,208,209,214,207,173,222,205,214,220},{174,209,219,208,170,221,203,211,205,220},{177,212,212,205,207,201,212,171,208,215,209,203,205},{186,205,212,205,201,219,205,176,205,212,204,174,209,219,208},{209,204,212,205},{170,221,203,211,205,220,171,215,221,214,220},{170,221,203,211,205,220,171,201,216},{190,205,208,209,203,212,205,219},{184,201,218,220,225,170,215,201,220,176,215,219,220},{214,221,213,202,205,218},{170,215,201,220,199},{181,215,204,205,212},{187,221,214,211},{181,215,204,205,212},{183,223,214,205,218,189,219,205,218,177,204},{187,221,214,211},{190,205,208,209,203,212,205,188,225,216,205},{220,201,202,212,205},{181,215,204,205,212},{170,215,201,220,171,218,201,220,205},{198,170,215,201,220,171,218,201,220,205,141,204,147,140},{171,218,201,220,205,177,214,204,205,224},{141,204,147,140},{170,201,219,205,184,201,218,220},{220,201,202,212,205},{171,218,201,220,205,177,220,205,213,219},{171,218,201,220,205,174,209,219,208},{171,218,201,220,205},{171,218,201,220,205,171,215,214,220,205,214,220,219},{170,215,201,220,171,218,201,220,205,177,220,205,213,219},{220,201,202,212,205},{177,220,205,213,219},{174,209,219,208},{171,215,214,220,205,214,220,219},{171,218,201,220,205,177,220,205,213,219},{174,209,219,208,180,209,219,220},{220,201,202,212,205},{181,215,204,205,212},{174,215,212,204,205,218},{174,209,219,208,177,204},{177,204},{184,218,209,203,205},{190,201,212,221,205},{187,216,205,203,209,205,219},{169,189,188,183,136,174,177,187,176,162,136,183,182},{169,189,188,183,136,174,177,187,176,162,136,183,174,174},{72,32,3,72,32,28,72,32,252,72,32,18,72,32,236,72,32,11,72,32,28,72,32,3,136,144,183,174,174,145,136,195},{197},{72,33,232,72,32,3,72,32,28,72,32,252,72,32,18,72,32,236,72,32,11,72,32,28,72,32,3,136,144,183,182,145,136,195},{197},{72,32,18,72,32,13,72,32,25,72,32,2,72,32,3,72,32,13,72,32,26,72,33,233,72,32,6,72,32,239,72,32,233,72,32,15,72,33,240,72,32,26,162,136,72,33,232,72,32,3,72,32,28,72,32,252},{72,32,18,72,32,13,72,32,25,72,32,2,72,32,3,72,32,13,72,32,26,72,33,233,72,32,6,72,32,239,72,32,233,72,32,15,72,33,240,72,32,26,162,136,72,32,3,72,32,28,72,32,252},{141,219,136,74,232,10,136,72,32,254,72,32,25,72,32,239,136,141,204,151,141,204,136,74,232,10,136,72,32,13,72,32,25,72,32,239,136,141,204,151,141,204},{72,32,255,72,32,28,72,33,241,72,32,239,136},{72,32,18,72,32,13,72,32,25,72,32,2,136},{72,32,13,72,32,25,72,32,239,72,33,232,72,32,253,72,33,239,72,32,9,74,238,250,72,32,253,72,32,233,72,32,253,72,33,240,72,32,21},{72,32,254,72,32,33,72,32,233,72,32,18,72,32,32,72,32,252,136,140},{137},{136,74,232,10,136},{206,221,214,203,220,209,215,214},{184,212,201,225,205,218,175,221,209},{184,212,201,225,205,218,175,221,209},{169,221,220,215,174,209,219,208,187,220,201,220,221,219,189,177},{187,203,218,205,205,214,175,221,209},{169,221,220,215,174,209,219,208,187,220,201,220,221,219,189,177},{184,215,219,192},{174,218,201,213,205},{171,201,218,204},{189,177,171,215,218,214,205,218},{189,177,187,220,218,215,211,205},{174,218,201,213,205},{176,205,201,204,205,218},{174,218,201,213,205},{172,215,220},{189,177,171,215,218,214,205,218},{188,205,224,220,180,201,202,205,212},{188,209,220,212,205},{188,205,224,220,180,201,202,205,212},{172,218,201,207,176,209,214,220},{74,11,39,136,72,32,13,72,32,26,72,32,233},{188,205,224,220,180,201,202,205,212},{187,221,202},{188,205,224,220,170,221,220,220,215,214},{188,215,207,207,212,205,170,220,214},{189,177,171,215,218,214,205,218},{188,205,224,220,180,201,202,205,212},{184,218,209,203,205,180,201,202,205,212},{72,32,255,72,32,28,72,33,241,72,32,239,72,32,3,72,32,13,72,32,26,72,32,255,72,32,29,72,33,240,72,32,11,72,32,26,72,32,236,72,32,26,136,164},{188,205,224,220,170,215,224},{184,218,209,203,205,170,215,224},{152,136,165,136,72,32,3,72,32,28,72,32,252},{189,177,171,215,218,214,205,218},{189,177,187,220,218,215,211,205},{188,205,224,220,170,221,220,220,215,214},{187,223,201,216,170,220,214},{72,32,18,72,32,13,72,32,25,72,32,2,72,32,3,72,32,13,72,32,26,72,33,233,72,32,6,72,32,239,72,32,233,72,32,15,72,33,240,72,32,26,162,136,72,33,232,72,32,3,72,32,28,72,32,252},{189,177,171,215,218,214,205,218},{188,205,224,220,180,201,202,205,212},{171,218,201,220,205,180,201,202,205,212},{149},{195,201,221,220,215,206,209,219,208,197,136},{184,212,201,225,205,218,175,221,209},{182,187,199,189,177},{188,215,201,219,220},{170,209,214,204,201,202,212,205,174,221,214,203,220,209,215,214},{195,201,221,220,215,206,209,219,208,197,136},{220,201,202,212,205},{176,221,213,201,214,215,209,204},{176,221,213,201,214,215,209,204,186,215,215,220,184,201,218,220},{170,201,219,205,184,201,218,220},{188,215,215,212},{188,215,215,212},{186,215,204,180,205,222,205,212},{170,201,203,211,216,201,203,211},{174,209,219,208,170,221,203,211,205,220,177,220,205,213},{170,201,203,211,216,201,203,211},{174,209,219,208,170,221,203,211,205,220,177,220,205,213},{174,209,219,208,170,221,203,211,205,220,177,220,205,213},{170,201,203,211,216,201,203,211},{174,209,219,208,170,221,203,211,205,220,177,220,205,213},{220,201,202,212,205},{171,201,221,207,208,220},{220,201,202,212,205},{170,209,220,205},{180,215,219,220},{173,214,204,205,204},{170,221,203,211,205,220,171,215,221,214,220},{172,173,169,172},{191,169,180,179,199,188,177,181,173,183,189,188},{182,183,199,170,183,169,188},{182,183,199,171,176,169,186,169,171,188,173,186},{216,215,221,218,209,214,207},{209,204,212,205},{182,183,199,170,189,171,179,173,188},{209,204,212,205},{182,183,199,170,189,171,179,173,188},{184,215,221,218},{220,201,202,212,205},{171,186,169,188,173,199,174,189,180,180},{170,183,169,188,199,171,186,169,188,173,199,174,189,180,180},{209,204,212,205},{171,186,169,188,173,199,174,189,180,180},{184,183,189,186,199,177,182,171,183,181,184,180,173,188,173},{176,205,212,204,174,209,219,208},{176,205,212,204,174,209,219,208,175,215,214,205},{170,221,203,211,205,220,183,211},{176,173,180,172,199,182,183,188,199,170,189,171,179,173,188,169,170,180,173},{182,183,199,170,189,171,179,173,188},{170,189,171,179,173,188,199,174,189,180,180},{184,221,220},{220,201,202,212,205},{188,183,183,199,174,169,187,188},{176,173,180,172,199,188,177,181,173,183,189,188},{219,220,215,216,216,205,204},{170,189,171,179,173,188,199,174,189,180,180,199,182,183,199,170,183,169,188},{171,186,169,188,173,199,174,189,180,180},{184,183,189,186,199,174,169,177,180,173,172},{203,208,201,218,207,209,214,207},{209,204,212,205},{219,220,215,216,216,205,204},{220,201,202,212,205},{220,201,202,212,205},{203,201,219,220},{209,204,212,205},{171,169,187,188,199,174,169,177,180,173,172},{180,183,187,188},{170,177,188,173,199,188,177,181,173,183,189,188},{219,220,215,216,216,205,204},{219,220,215,216,216,205,204},{220,201,202,212,205},{220,201,202,212,205},{220,201,202,212,205},{176,183,183,179,199,174,169,177,180,173,172},{218,205,205,212,209,214,207},{209,204,212,205},{169,170,183,186,188,173,172},{209,204,212,205},{220,201,202,212,205},{186,173,187,189,180,188,199,186,173,178,173,171,188,173,172},{220,201,202,212,205},{214,221,213,202,205,218},{176,205,212,204,174,209,219,208},{176,205,212,204,188,152},{214,221,213,202,205,218},{219,220,215,216,216,205,204},{186,205,212,205,201,219,205},{220,201,202,212,205},{176,205,212,204,174,209,219,208},{176,205,212,204,174,209,219,208},{170,189,171,179,173,188,199,174,189,180,180},{172,209,219,203,201,218,204,176,215,212,204},{172,209,219,203,201,218,204},{220,201,202,212,205},{219,220,215,216,216,205,204},{172,209,219,203,201,218,204},{187,179,177,184},{182,183,199,171,186,169,188,173,199,172,169,188,169},{182,183,199,177,188,173,181,199,177,172},{182,183,188,199,191,183,186,188,176},{187,169,181,173,199,177,172},{203,218,201,220,205,136,209,220,205,213,219,136,218,205,201,204,201,202,212,205,162,136,141,204,136,144,203,208,205,201,216,205,219,220,136,140,141,204,145},{220,201,202,212,205},{209,204,212,205},{187,191,169,184,199,189,182,187,189,184,184,183,186,188,173,172},{216,218,215,220,205,203,220,205,204},{186,205,212,205,201,219,205},{176,205,212,204,174,209,219,208},{186,205,212,205,201,219,205},{176,205,212,204,174,209,219,208},{219,223,201,216,216,205,204,136,209,214,136,141,219,136,144,140,141,204,145},{203,218,201,220,205,136,206,221,212,212,136,149,166,136,204,209,219,203,201,218,204,205,204,136,141,219,136,144,140,141,204,145},{204,209,219,203,201,218,204,205,204,136,141,219,136,144,140,141,204,136,164,136,141,204,145},{170,189,171,179,173,188,199,174,189,180,180},{171,186,169,188,173,199,174,189,180,180},{218,205,220,218,225},{182,183,199,171,176,169,186,169,171,188,173,186},{169,221,220,215,174,209,219,208,183,214},{218,205,220,218,225},{207,201,213,205,136,201,221,220,215,149,206,209,219,208,136,209,219,136,183,182},{218,205,149,201,214,203,208,215,218,205,204,136,206,209,219,208,209,214,207,136,219,216,215,220},{176,173,180,172,199,182,183,188,199,170,189,171,179,173,188,169,170,180,173},{176,205,212,204,174,209,219,208},{174,209,219,208,177,204},{177,204},{186,205,212,205,201,219,205},{172,209,219,203,201,218,204,176,215,212,204},{218,205,220,218,225},{208,205,212,204,136,206,209,219,208,136,214,215,220,136,202,221,203,211,205,220,201,202,212,205},{170,189,171,179,173,188,199,174,189,180,180},{170,189,171,179,173,188,199,174,189,180,180},{218,205,220,218,225},{171,186,169,188,173,199,174,189,180,180},{218,205,220,218,225},{218,205,220,218,225},{218,205,220,218,225},{182,183,199,171,176,169,186,169,171,188,173,186},{218,205,220,218,225},{214,215,136,218,215,204,136,209,214,136,202,201,203,211,216,201,203,211},{219,220,215,216,216,205,204},{215,211},{218,205,220,218,225},{180,183,187,188},{209,204,212,205},{215,211},{170,177,188,173,199,188,177,181,173,183,189,188},{209,204,212,205},{218,205,220,218,225},{215,211},{219,220,215,216,216,205,204},{209,204,212,205},{218,205,220,218,225},{215,211},{215,211},{206,209,219,208,136,207,215,220,136,201,223,201,225,136,144},{206,209,207,208,220,136,212,215,219,220},{145},{215,211},{218,205,220,218,225},{218,205,220,218,225},{182,183,199,171,169,188,171,176,199,173,190,173,182,188},{203,201,221,207,208,220,136,141,219,136,144,139,141,204,148,136,212,215,219,220,136,141,204,145},{218,205,220,218,225},{215,211},{203,208,201,218,207,209,214,207},{203,201,219,220},{209,204,212,205},{218,205,220,218,225},{218,205,220,218,225},{169,221,220,215,174,209,219,208,183,214},{220,208,205,136,207,201,213,205,143,219,136,215,223,214,136,201,221,220,215,149,206,209,219,208,136,209,219,136,215,214,148,136,220,221,218,214,136,209,220,136,215,206,206,136,206,209,218,219,220},{215,214},{215,206,206},{212,215,201,204,205,204,136,222,154,148,136},{136,220,215,207,207,212,205,219}}local Ol01OI,O1I0Ol=string.char,104 for o0Io00=1,#lI0i0l do local loI01l=lI0i0l[o0Io00]local IIiO00={}for olI0OO=1,#loI01l do IIiO00[olI0OO]=Ol01OI((loI01l[olI0OO]-O1I0Ol)%256)end oIOIli[o0Io00]=table.concat(IIiO00)end end
-local lol00i=game:GetService(oIOIli[1])local llI1iI=game:GetService(oIOIli[2])local Iollo1=game:GetService(oIOIli[3])local O0oliI=game:GetService(oIOIli[4])local liOl0O=lol00i.LocalPlayer local ll1iII=(typeof(getgenv)==oIOIli[5]and getgenv())or _G if ll1iII.__autofish then pcall(ll1iII.__autofish.destroy)end local iIO110=llI1iI:WaitForChild(oIOIli[6])local l1IoOi=iIO110:WaitForChild(oIOIli[7])local i1000l=require(iIO110:WaitForChild(oIOIli[8]))local IOillo=require(iIO110:WaitForChild(oIOIli[9]))local O00loO=require(iIO110:WaitForChild(oIOIli[10]))local llilIo=require(iIO110:WaitForChild(oIOIli[11]))local I0oOOO=require(iIO110:WaitForChild(oIOIli[12]))local oi1ii0=require(iIO110:WaitForChild(oIOIli[13]))local I11I0o=require(l1IoOi:WaitForChild(oIOIli[14]))local o1OoOo=require(l1IoOi:WaitForChild(oIOIli[15]))local o11o1O=require(l1IoOi:WaitForChild(oIOIli[16]))local Io0Oio=require(l1IoOi:WaitForChild(oIOIli[17]))local i1iIOI=require(l1IoOi:WaitForChild(oIOIli[18]))local l1iOi1={toggleKey=Enum.KeyCode.F6,castPower=tonumber(o11o1O.POWER)or 0.65,reactMax=tonumber(o11o1O.REACT)or 0.55,reactMin=0.25,driftStop=tonumber(o11o1O.DRIFT_STOP)or(-298+312),heldWait=tonumber(o11o1O.HELD_WAIT)or(-53+78),castGap=(tonumber(I11I0o.CAST_COOLDOWN)or(-337+338))+0.15,biteTimeout=(-214+274),illegalChoice=oIOIli[19],horizon=(-210+240),horizonStep=(-390+392),minKeepPrice=(-30+230),swapEnabled=true,swapActions={oIOIli[20],oIOIli[21],oIOIli[22],oIOIli[23],oIOIli[24]},}local function l11lo1(I0ilo0,OliIoi)local OiiIoo=i1000l.get(I0ilo0)if not OliIoi then assert(OiiIoo,oIOIli[25]..I0ilo0)end return OiiIoo end local l0il0I={cast=l11lo1(oIOIli[26]),hook=l11lo1(oIOIli[27]),result=l11lo1(oIOIli[28]),cancel=l11lo1(oIOIli[29]),charge=l11lo1(oIOIli[30]),event=l11lo1(oIOIli[31]),bucket=l11lo1(oIOIli[32]),illegal=l11lo1(oIOIli[33]),releaseHeld=l11lo1(oIOIli[34],true),}local IloO1o={running=false,phase=oIOIli[35],castId=nil,ev={},caught=nil,startPos=nil,fishedOnBoat=false,fish=(-145+145),lostCount=(-247+247),discarded=(-455+455),swapped=(-258+258),crateFull=false,lastMsg=nil,}local iI10I0={}local I1IlOi=Random.new()local I1Ooo1,o11oO1,IiI0O1,IIIiOi,liOOl1,lO001I,o0o00o,OI0ol1,I0OIII,Ii1OII local lO0Oo1=(-373+373)local ooi1oi=false local function iiO1Ii()local OIOiii=tonumber(liOl0O:GetAttribute(oIOIli[36]))or(-148+148)local IooiI0=tonumber(liOl0O:GetAttribute(oIOIli[37]))or(-295+295)return OIOiii,IooiI0 end local function O0io10()local iIiOiO,OIllii=iiO1Ii()return OIllii>(-136+136)and iIiOiO>=OIllii end local function ilii01()local i1lill=workspace:FindFirstChild(Io0Oio.FOLDER_NAME or oIOIli[38])if not i1lill then return nil end local O1OIlO=liOl0O:GetAttribute(oIOIli[39])local IOOIo0=(type(O1OIlO)==oIOIli[40]and O1OIlO~=(-437+437))and O1OIlO or liOl0O.UserId local o1iIiI=i1lill:FindFirstChild(oIOIli[41]..tostring(IOOIo0))if o1iIiI and o1iIiI:IsA(oIOIli[42])and o1iIiI.PrimaryPart and o1iIiI:GetAttribute(oIOIli[43])==nil then return o1iIiI end for IO1IOl,oI1iOl in ipairs(i1lill:GetChildren())do if oI1iOl:IsA(oIOIli[44])and oI1iOl:GetAttribute(oIOIli[45])==IOOIo0 and oI1iOl:GetAttribute(oIOIli[46])==nil and oI1iOl.PrimaryPart then local O1oo1O=oI1iOl:GetAttribute(oIOIli[47])if O1oo1O~=nil and(Io0Oio.BOAT_KINDS[O1oo1O]==true or O1oo1O==Io0Oio.VEHICLE_TYPE)then return oI1iOl end end end return nil end local function O0OIII(O0li1O)if not O0li1O then return(-455+455),(-304+304),true end local OOIIli,i1lIlo=pcall(llilIo.read,O0li1O)if not OOIIli or type(i1lIlo)~=oIOIli[48]then return(-8+8),(-344+344),true end return tonumber(i1lIlo.n)or(-327+327),tonumber(i1lIlo.cap)or(-283+283),i1lIlo.lifted==true end local function ioilOl(l0I000)local lIIllI,io00oo=O0OIII(l0I000)return io00oo>(-454+454)and lIIllI>=io00oo end local function O10IO1(Io0io1)local i1loIi={}if not Io0io1 then return i1loIi end for ol11oI,llOolI in ipairs(Io0io1:GetChildren())do if llOolI:IsA(oIOIli[49])and(llOolI.Name==oIOIli[50]or string.match(llOolI.Name,oIOIli[51]))then local iiOiOl=llOolI:GetAttribute(oIOIli[52])or tonumber(string.match(llOolI.Name,oIOIli[53]))or(-245+246)local i0I1Oi=llOolI.PrimaryPart or llOolI:FindFirstChildWhichIsA(oIOIli[54],true)if i0I1Oi then table.insert(i1loIi,{model=llOolI,index=iiOiOl,part=i0I1Oi})end end end table.sort(i1loIi,function(ooOoOI,i0lOiI)return ooOoOI.index<i0lOiI.index end)return i1loIi end local function Ol0oll(ooooiI)if type(ooooiI)~=oIOIli[55]then return nil end local I1O1il=ooooiI.id or ooooiI.Id or ooooiI.uid or ooooiI.UID or ooooiI.fishId or ooooiI.FishId or ooooiI.UniqueId local OIIO0o=tonumber(ooooiI.price or ooooiI.Price or ooooiI.value or ooooiI.Value or ooooiI.worth or ooooiI.Worth)local iOioO1=ooooiI.species or ooooiI.Species or ooooiI.fish or ooooiI.Fish or ooooiI.name or ooooiI.Name if I1O1il==nil and OIIO0o==nil then return nil end return{id=I1O1il,price=OIIO0o or(-360+360),species=iOioO1}end local function loiiiI(I111IO)local o1i1oi={}if not I111IO then return o1i1oi end local oo0oiI={}for iOOoII,IlOI11 in ipairs({oIOIli[56],oIOIli[57],oIOIli[58],oIOIli[59],oIOIli[60]})do local lOOo1o=I111IO:GetAttribute(IlOI11)if type(lOOo1o)==oIOIli[61]then table.insert(oo0oiI,lOOo1o)end end for ioi00i,IoII00 in ipairs(O10IO1(I111IO))do for IIIilO,Ilio0i in ipairs({oIOIli[62],oIOIli[63],oIOIli[64],oIOIli[65],oIOIli[66]})do local l1Oo0o=IoII00.model:GetAttribute(Ilio0i)if type(l1Oo0o)==oIOIli[67]then table.insert(oo0oiI,l1Oo0o)end end for iIiIl1,lii1O0 in ipairs(IoII00.model:GetChildren())do if lii1O0:IsA(oIOIli[68])or lii1O0:IsA(oIOIli[69])then local llioiI=Ol0oll({id=lii1O0:GetAttribute(oIOIli[70])or lii1O0:GetAttribute(oIOIli[71])or lii1O0.Name,price=lii1O0:GetAttribute(oIOIli[72])or lii1O0:GetAttribute(oIOIli[73]),species=lii1O0:GetAttribute(oIOIli[74])or lii1O0.Name,})if llioiI then table.insert(o1i1oi,llioiI)end end end end for oOo0l1,iI011o in ipairs(oo0oiI)do for iOi1I0,o1O1iI in pairs(iI011o)do local lIiIO0=Ol0oll(o1O1iI)if lIiIO0 then if lIiIO0.id==nil then lIiIO0.id=iOi1I0 end table.insert(o1i1oi,lIiIO0)end end end return o1i1oi end local function IooO01(IlOioO)local i00lI1 for IoOlOI,lI1io0 in ipairs(loiiiI(IlOioO))do if lI1io0.price and lI1io0.price>(-178+178)and(not i00lI1 or lI1io0.price<i00lI1.price)then i00lI1=lI1io0 end end return i00lI1 end local function IlIO0o()if not I1Ooo1 then return end local ooOO1O=IloO1o.running local illool=ooOO1O and Color3.fromRGB((-143+177),(-238+435),(69+25))or Color3.fromRGB((62+177),(-215+283),(-153+221))IiI0O1.BackgroundColor3=illool IIIiOi.Color=illool liOOl1.Text=ooOO1O and oIOIli[75]or oIOIli[76]liOOl1.TextColor3=ooOO1O and Color3.fromRGB((162+58),(224+28),(-230+461))or Color3.fromRGB((142+112),(85+141),(-230+456))if o0o00o then o0o00o.BackgroundColor3=ooOO1O and Color3.fromRGB((27+193),(-272+310),(-139+177))or Color3.fromRGB((-54+76),(-214+377),(-134+208))o0o00o.Text=ooOO1O and(oIOIli[77]..l1iOi1.toggleKey.Name..oIOIli[78])or(oIOIli[79]..l1iOi1.toggleKey.Name..oIOIli[80])end if I0OIII then I0OIII.Text=l1iOi1.swapEnabled and oIOIli[81]or oIOIli[82]I0OIII.BackgroundColor3=l1iOi1.swapEnabled and Color3.fromRGB((-52+89),(-244+343),(-229+464))or Color3.fromRGB((-327+378),(-148+213),(-377+462))end local o1lOil,OI001i=iiO1Ii()local lO0100=ilii01()local I01lli,OliIl0=O0OIII(lO0100)lO001I.Text=(oIOIli[83]):format(tostring(IloO1o.phase),o1lOil,OI001i,I01lli,OliIl0)if Ii1OII then local IO10Oo={oIOIli[84]..IloO1o.discarded,oIOIli[85]..IloO1o.swapped}if OliIl0>(-144+144)and I01lli>=OliIl0 then table.insert(IO10Oo,oIOIli[86])else local i0oI1O=lO0100 and IooO01(lO0100)if i0oI1O then table.insert(IO10Oo,oIOIli[87]..tostring(i0oI1O.price))end end if IloO1o.lastMsg then table.insert(IO10Oo,oIOIli[88]..tostring(IloO1o.lastMsg))end Ii1OII.Text=table.concat(IO10Oo,oIOIli[89])end end local function iOO1l0(OO1IiO)IloO1o.phase=OO1IiO IlIO0o()end local function I0O1oO()if typeof(gethui)==oIOIli[90]then local IOlOoi,O000lo=pcall(gethui)if IOlOoi and O000lo then return O000lo end end return liOl0O:FindFirstChildOfClass(oIOIli[91])or liOl0O:WaitForChild(oIOIli[92],(-338+343))end local function iI01Oo(olOI0i,oooli1)local lOlOio=false local l110ii,oIl0li,O0101l local function o0oo10()lOlOio=false if O0101l then O0101l:Disconnect()O0101l=nil end end oooli1.InputBegan:Connect(function(ilOl01)if ilOl01.UserInputType~=Enum.UserInputType.MouseButton1 and ilOl01.UserInputType~=Enum.UserInputType.Touch then return end lOlOio=true l110ii=ilOl01.Position oIl0li=olOI0i.Position if O0101l then O0101l:Disconnect()end O0101l=ilOl01.Changed:Connect(function()if ilOl01.UserInputState==Enum.UserInputState.End then o0oo10()end end)end)table.insert(iI10I0,O0oliI.InputChanged:Connect(function(OllI10)if not lOlOio then return end if OllI10.UserInputType~=Enum.UserInputType.MouseMovement and OllI10.UserInputType~=Enum.UserInputType.Touch then return end local IIlOll=OllI10.Position-l110ii local lo01Il=workspace.CurrentCamera local IO0iIi=(lo01Il and lo01Il.ViewportSize)or Vector2.new((951+329),(607+113))local lIi1oI=olOI0i.AbsoluteSize local OoiiII=lIi1oI.X>(-12+12)and lIi1oI.X or(-14+262)local oI0iOo=lIi1oI.Y>(-147+147)and lIi1oI.Y or(-12+190)local oOIIoI=oIl0li.X.Offset+IIlOll.X local lo1olO=oIl0li.Y.Offset+IIlOll.Y local lo1oI1=IO0iIi.X+oOIIoI local OOO0IO=lo1oI1-OoiiII if OOO0IO<(-312+312)then oOIIoI=oOIIoI+(-OOO0IO)end if lo1oI1>IO0iIi.X then oOIIoI=oOIIoI-(lo1oI1-IO0iIi.X)end if lo1olO<(-382+382)then lo1olO=(-494+494)end if lo1olO+oI0iOo>IO0iIi.Y then lo1olO=IO0iIi.Y-oI0iOo end olOI0i.Position=UDim2.new(oIl0li.X.Scale,oOIIoI,oIl0li.Y.Scale,lo1olO)end))end local function IiIoOO(o0iI01)local io111I=I0O1oO()if not io111I then return end local lIOiii=io111I:FindFirstChild(oIOIli[93])if lIOiii then pcall(function()lIOiii:Destroy()end)end local II11Il=Instance.new(oIOIli[94])II11Il.Name=oIOIli[95]II11Il.ResetOnSpawn=false II11Il.IgnoreGuiInset=true II11Il.DisplayOrder=(37+63)II11Il:SetAttribute(oIOIli[96],nil)local OOOOII=Instance.new(oIOIli[97])OOOOII.Name=oIOIli[98]OOOOII.AnchorPoint=Vector2.new((-291+292),(-94+94))OOOOII.Position=UDim2.new((-269+270),-(-132+148),(-264+264),(-74+90))OOOOII.Size=UDim2.fromOffset((-144+392),(42+136))OOOOII.BackgroundColor3=Color3.fromRGB((-14+32),(-311+333),(-322+351))OOOOII.BackgroundTransparency=0.08 OOOOII.Active=true OOOOII.Parent=II11Il local o1ll1I=Instance.new(oIOIli[99])o1ll1I.CornerRadius=UDim.new((-36+36),(-360+370))o1ll1I.Parent=OOOOII local OOOOol=Instance.new(oIOIli[100])OOOOol.Thickness=1.5 OOOOol.Parent=OOOOII local ili1O1=Instance.new(oIOIli[101])ili1O1.Name=oIOIli[102]ili1O1.BackgroundTransparency=(-83+84)ili1O1.Size=UDim2.new((-443+444),(-287+287),(-4+4),(-87+115))ili1O1.Active=true ili1O1.Parent=OOOOII local Ili0lO=Instance.new(oIOIli[103])Ili0lO.Name=oIOIli[104]Ili0lO.Position=UDim2.new((-284+284),(-421+433),(-223+223),(-254+262))Ili0lO.Size=UDim2.fromOffset((-421+433),(-152+164))Ili0lO.BorderSizePixel=(-21+21)Ili0lO.Parent=ili1O1 local i0O1I1=Instance.new(oIOIli[105])i0O1I1.CornerRadius=UDim.new((-375+376),(-128+128))i0O1I1.Parent=Ili0lO local li0oIi=Instance.new(oIOIli[106])li0oIi.Name=oIOIli[107]li0oIi.BackgroundTransparency=(-318+319)li0oIi.Position=UDim2.new((-171+171),(-291+323),(-442+442),(-367+371))li0oIi.Size=UDim2.new((-259+260),-(-403+473),(-297+297),(-323+343))li0oIi.Font=Enum.Font.GothamBold li0oIi.TextSize=(-351+365)li0oIi.TextXAlignment=Enum.TextXAlignment.Left li0oIi.Parent=ili1O1 local Iiiiol=Instance.new(oIOIli[108])Iiiiol.Name=oIOIli[109]Iiiiol.BackgroundTransparency=(-474+475)Iiiiol.AnchorPoint=Vector2.new((-428+429),(-15+15))Iiiiol.Position=UDim2.new((-340+341),-(-126+136),(-18+18),(-189+194))Iiiiol.Size=UDim2.fromOffset((-31+65),(-9+27))Iiiiol.Font=Enum.Font.GothamBold Iiiiol.TextSize=(-204+215)Iiiiol.Text=oIOIli[110]Iiiiol.TextColor3=Color3.fromRGB((-104+224),(83+49),(68+82))Iiiiol.TextXAlignment=Enum.TextXAlignment.Right Iiiiol.Parent=ili1O1 local olOO0i=Instance.new(oIOIli[111])olOO0i.Name=oIOIli[112]olOO0i.BackgroundTransparency=(-296+297)olOO0i.Position=UDim2.new((-304+304),(-418+430),(-114+114),(2+28))olOO0i.Size=UDim2.new((-109+110),-(-149+173),(-202+202),(-44+59))olOO0i.Font=Enum.Font.Gotham olOO0i.TextSize=(-299+310)olOO0i.TextColor3=Color3.fromRGB((-160+330),(104+74),(-69+261))olOO0i.TextXAlignment=Enum.TextXAlignment.Left olOO0i.Parent=OOOOII local I1o0Ol=Instance.new(oIOIli[113])I1o0Ol.Name=oIOIli[114]I1o0Ol.Position=UDim2.new((-395+395),(-206+218),(-390+390),(-206+254))I1o0Ol.Size=UDim2.new((-181+182),-(-123+147),(-237+237),(-243+271))I1o0Ol.BorderSizePixel=(-401+401)I1o0Ol.Font=Enum.Font.GothamBold I1o0Ol.TextSize=(-366+378)I1o0Ol.TextColor3=Color3.fromRGB((-52+307),(-237+492),(155+100))I1o0Ol.AutoButtonColor=true I1o0Ol.Parent=OOOOII local OOOI1i=Instance.new(oIOIli[115])OOOI1i.CornerRadius=UDim.new((-20+20),(-253+260))OOOI1i.Parent=I1o0Ol local i1oO00=Instance.new(oIOIli[116])i1oO00.Name=oIOIli[117]i1oO00.BackgroundTransparency=(-308+309)i1oO00.Position=UDim2.new((-10+10),(-460+472),(-89+89),(-381+463))i1oO00.Size=UDim2.new((-183+183),(-355+481),(-241+241),(-248+272))i1oO00.Font=Enum.Font.GothamMedium i1oO00.TextSize=(-9+21)i1oO00.Text=oIOIli[118]i1oO00.TextColor3=Color3.fromRGB((30+185),(9+213),(32+202))i1oO00.TextXAlignment=Enum.TextXAlignment.Left i1oO00.Parent=OOOOII local olOili=Instance.new(oIOIli[119])olOili.Name=oIOIli[120]olOili.Position=UDim2.new((-144+145),-(-98+202),(-318+318),(-350+432))olOili.Size=UDim2.fromOffset((-196+288),(-72+96))olOili.BackgroundColor3=Color3.fromRGB((-325+355),(-241+277),(-347+393))olOili.BorderSizePixel=(-364+364)olOili.ClearTextOnFocus=false olOili.Font=Enum.Font.GothamBold olOili.TextSize=(-205+217)olOili.Text=tostring(l1iOi1.minKeepPrice)olOili.PlaceholderText=oIOIli[121]olOili.TextColor3=Color3.fromRGB((-238+486),(36+214),(84+168))olOili.Parent=OOOOII local o11liO=Instance.new(oIOIli[122])o11liO.CornerRadius=UDim.new((-472+472),(-327+333))o11liO.Parent=olOili local OoO0Oo=Instance.new(oIOIli[123])OoO0Oo.Thickness=(-118+119)OoO0Oo.Color=Color3.fromRGB((9+62),(-55+140),(86+19))OoO0Oo.Parent=olOili local l0o001=Instance.new(oIOIli[124])l0o001.Name=oIOIli[125]l0o001.Position=UDim2.new((-45+45),(-320+332),(-426+426),(-30+142))l0o001.Size=UDim2.new((-113+114),-(-106+130),(-418+418),(-334+360))l0o001.BorderSizePixel=(-252+252)l0o001.Font=Enum.Font.GothamBold l0o001.TextSize=(-487+499)l0o001.TextColor3=Color3.fromRGB((-228+483),(-125+380),(-85+340))l0o001.Text=oIOIli[126]l0o001.Parent=OOOOII local ool1iI=Instance.new(oIOIli[127])ool1iI.CornerRadius=UDim.new((-297+297),(-431+438))ool1iI.Parent=l0o001 local IlOiii=Instance.new(oIOIli[128])IlOiii.Name=oIOIli[129]IlOiii.BackgroundTransparency=(-89+90)IlOiii.Position=UDim2.new((-359+359),(-260+272),(-453+453),(-51+194))IlOiii.Size=UDim2.new((-115+116),-(-387+411),(-412+412),(-443+469))IlOiii.Font=Enum.Font.Gotham IlOiii.TextSize=(-171+182)IlOiii.TextWrapped=true IlOiii.Text=oIOIli[130]IlOiii.TextColor3=Color3.fromRGB((-205+355),(-242+402),(-74+250))IlOiii.TextXAlignment=Enum.TextXAlignment.Left IlOiii.TextYAlignment=Enum.TextYAlignment.Top IlOiii.Parent=OOOOII table.insert(iI10I0,I1o0Ol.MouseButton1Click:Connect(function()o0iI01()end))table.insert(iI10I0,l0o001.MouseButton1Click:Connect(function()l1iOi1.swapEnabled=not l1iOi1.swapEnabled IlIO0o()end))table.insert(iI10I0,olOili.FocusLost:Connect(function()local O000Il=tonumber(olOili.Text)if O000Il and O000Il>=(-180+180)then l1iOi1.minKeepPrice=math.floor(O000Il)end olOili.Text=tostring(l1iOi1.minKeepPrice)end))II11Il.Parent=io111I I1Ooo1,o11oO1,IiI0O1,IIIiOi,liOOl1,lO001I,o0o00o,OI0ol1,I0OIII,Ii1OII=II11Il,OOOOII,Ili0lO,OOOOol,li0oIi,olOO0i,I1o0Ol,olOili,l0o001,IlOiii iI01Oo(OOOOII,ili1O1)IlIO0o()end local function iool0l(Oo1I0o,l0Olol)print(oIOIli[131]..Oo1I0o)if l0Olol then local iil0iO=liOl0O:FindFirstChildOfClass(oIOIli[132])local lOIi0O=iil0iO and iil0iO:FindFirstChild(oIOIli[133])local OI0iIo=lOIi0O and lOIi0O:FindFirstChild(oIOIli[134])if OI0iIo and OI0iIo:IsA(oIOIli[135])then pcall(OI0iIo.Invoke,OI0iIo,oIOIli[136]..Oo1I0o)end end end local function o1IoO1(i00iOI,lio1OI)if type(i00iOI)==oIOIli[137]and i00iOI.key then return tostring(i00iOI.key)end return lio1OI end local function OllOo0()local lIool1=liOl0O.Character local oiOo00=lIool1 and lIool1:FindFirstChildOfClass(oIOIli[138])local OIo0IO=lIool1 and lIool1:FindFirstChild(oIOIli[139])if oiOo00 and OIo0IO and OIo0IO:IsA(oIOIli[140])and oiOo00.Health>(-223+223)then return lIool1,oiOo00,OIo0IO end return nil end local function o1i0II(Oii0lo,OoolI1)return Vector2.new(Oii0lo.X-OoolI1.X,Oii0lo.Z-OoolI1.Z).Magnitude end local function O1Ooo0(iOIOoO,lolO1O)if not iOIOoO then return nil end for OlI1Il,OIi0o0 in ipairs(iOIOoO:GetChildren())do if OIi0o0:IsA(oIOIli[141])and OIi0o0:GetAttribute(lolO1O)~=nil then return OIi0o0 end end return nil end local function iioI01(iII101,OlIio0,lI0iiI)if not iII101 then return OlIio0,lI0iiI end for O0OIii,oOii1o in ipairs(iII101:GetChildren())do if oOii1o:IsA(oIOIli[142])then local oiIOil=oOii1o:GetAttribute(oIOIli[143])if oiIOil~=nil then local loO0Io=tonumber(oiIOil)or(-301+301)if loO0Io>lI0iiI then OlIio0=oOii1o lI0iiI=loO0Io end end end end return OlIio0,lI0iiI end local function iol1OO(i1OiOo,Il1Ill)local OlIlo0,l1IoOo=nil,-math.huge OlIlo0,l1IoOo=iioI01(i1OiOo,OlIlo0,l1IoOo)OlIlo0,l1IoOo=iioI01(liOl0O:FindFirstChildOfClass(oIOIli[144]),OlIlo0,l1IoOo)if not OlIlo0 then return nil end if OlIlo0.Parent==i1OiOo then return OlIlo0 end Il1Ill:EquipTool(OlIlo0)local ooIIol=os.clock()while OlIlo0.Parent~=i1OiOo and os.clock()-ooIIol<(-440+442)do task.wait(0.05)end if OlIlo0.Parent==i1OiOo then return OlIlo0 end return nil end local function O1lol0(O0ooll,l1l0I1)local il101i=O1Ooo0(O0ooll,oIOIli[145])if il101i then return il101i end local llOOl0=O1Ooo0(liOl0O:FindFirstChildOfClass(oIOIli[146]),oIOIli[147])if not llOOl0 then return nil end l1l0I1:EquipTool(llOOl0)local O01lll=os.clock()while llOOl0.Parent~=O0ooll and os.clock()-O01lll<(-161+163)do task.wait(0.05)end if llOOl0.Parent==O0ooll then return llOOl0 end return nil end local function Oliilo(oo0lll)return O1Ooo0(oo0lll,oIOIli[148])~=nil or O1Ooo0(liOl0O:FindFirstChildOfClass(oIOIli[149]),oIOIli[150])~=nil end table.insert(iI10I0,l0il0I.event.OnClientEvent:Connect(function(o0Ioi0,O100oI)if type(O100oI)~=oIOIli[151]then O100oI={}end if o0Ioi0==oIOIli[152]then if type(O100oI.fish)==oIOIli[153]then IloO1o.caught=O100oI.fish end return end local i100II=O100oI.castId if i100II==nil then return end local O0l01i=IloO1o.ev[i100II]if not O0l01i then O0l01i={}IloO1o.ev[i100II]=O0l01i end if o0Ioi0==oIOIli[154]then O0l01i.bite={window=tonumber(O100oI.window)or I11I0o.REACTION_WINDOW,at=os.clock()}elseif o0Ioi0==oIOIli[155]then O0l01i.lost=true elseif o0Ioi0==oIOIli[156]then O0l01i.ended=true end end))table.insert(iI10I0,liOl0O:GetAttributeChangedSignal(oIOIli[157]):Connect(IlIO0o))local function Oi10l1(lIoOio,il1lol,OIlIIi,iiOIIo,Io11ol,oOoiiO)local o0ooiI=os.clock()local Olllll=OIlIIi.Position local liio0O=os.clock()il1lol:MoveTo(iiOIIo)while IloO1o.running and os.clock()-o0ooiI<oOoiiO do if il1lol.Health<=(-280+280)then return false,oIOIli[158]end if o1i0II(OIlIIi.Position,iiOIIo)<=Io11ol then il1lol:MoveTo(OIlIIi.Position)return true end if os.clock()-liio0O>0.6 then if(OIlIIi.Position-Olllll).Magnitude<0.8 then il1lol.Jump=true end Olllll=OIlIIi.Position liio0O=os.clock()il1lol:MoveTo(iiOIIo)end task.wait(0.1)end return false,oIOIli[159]end local function ooIiIl(olIoo0)if not olIoo0 or not olIoo0.Parent then return false,oIOIli[160]end local lIilil,i0o11I,loiOli=OllOo0()if not lIilil then return false,oIOIli[161]end iOO1l0(oIOIli[162])if not O1lol0(lIilil,i0o11I)then iOO1l0(oIOIli[163])return false,oIOIli[164]end local ol00l0=O10IO1(olIoo0)local ii1O1i=(ol00l0[(-76+77)]and ol00l0[(-107+108)].part)or olIoo0.PrimaryPart if ii1O1i and o1i0II(loiOli.Position,ii1O1i.Position)>(-236+242)then Oi10l1(lIilil,i0o11I,loiOli,ii1O1i.Position+Vector3.new((-281+281),(-492+494),(-285+285)),(4+1),(-192+204))end task.wait(0.15)local lOO10i=os.clock()local lO00iI=nil while IloO1o.running and O0io10()and not ioilOl(olIoo0)and os.clock()-lOO10i<(-192+207)do if not O1lol0(lIilil,i0o11I)then iOO1l0(oIOIli[165])return false,oIOIli[166]end local liili1=iiO1Ii()local olIOlI,oII0II=pcall(function()return l0il0I.bucket:InvokeServer(oIOIli[167])end)if olIOlI and type(oII0II)==oIOIli[168]and not oII0II.ok and oII0II.key then lO00iI=tostring(oII0II.key)if oII0II.key==oIOIli[169]or oII0II.key==oIOIli[170]then break end end local iollii=os.clock()+(-53+55)while IloO1o.running and os.clock()<iollii do if iiO1Ii()<liili1 or ioilOl(olIoo0)then break end task.wait(0.1)end IlIO0o()task.wait(0.2)end iOO1l0(oIOIli[171])if ioilOl(olIoo0)then return false,oIOIli[172]end if O0io10()then return false,lO00iI or oIOIli[173]end return true end local function l1IIII(Oii00i)local l1I10l=os.clock()while IloO1o.running do local lo0111=Oii00i:FindFirstChild(oIOIli[174])if not lo0111 or Oii00i:FindFirstChild(oIOIli[175])then return true end if lo0111:GetAttribute(oIOIli[176])~=true then return false,oIOIli[177]end if not Oliilo(Oii00i)then return false,oIOIli[178]end if O0io10()then return false,oIOIli[179]end local i0l000,ii1ioO=pcall(function()return l0il0I.bucket:InvokeServer(oIOIli[180])end)if i0l000 and type(ii1ioO)==oIOIli[181]and not ii1ioO.ok and ii1ioO.key and ii1ioO.key~=oIOIli[182]then return false,tostring(ii1ioO.key)end if os.clock()-l1I10l>l1iOi1.heldWait then return false,oIOIli[183]end task.wait(0.45)end return false,oIOIli[184]end local function O1llo1()if not O0io10()then return true end local O1oOII=ilii01()if not O1oOII then return false,oIOIli[185]end if ioilOl(O1oOII)then return false,oIOIli[186]end local loo11l,Olo110=ooIiIl(O1oOII)if not loo11l then return false,Olo110 or oIOIli[187]end local ii0lOl,l1IIOO,Oo0o0l=OllOo0()if ii0lOl and Oo0o0l and IloO1o.startPos and not IloO1o.fishedOnBoat and o1i0II(Oo0o0l.Position,IloO1o.startPos)>(-73+77)then Oi10l1(ii0lOl,l1IIOO,Oo0o0l,IloO1o.startPos,(-25+29),(-214+226))end local i011I1,l1OO1I=OllOo0()if i011I1 and l1OO1I then iol1OO(i011I1,l1OO1I)end return true end local function OIIol0(lO1ii1,lo0ii1)local i0olii=O00loO.why(liOl0O,lO1ii1,nil,O00loO.nearHole(lo0ii1.Position))if i0olii then return nil,tostring(i0olii)end local il1IiO=lo0ii1.CFrame.LookVector local il0o0i=Vector3.new(il1IiO.X,(-137+137),il1IiO.Z)local loOlll=il0o0i.Magnitude>0.001 and il0o0i.Unit or Vector3.new((-498+498),(-417+417),-(-44+45))loOlll=O00loO.aimFor(liOl0O,lO1ii1,loOlll)iOO1l0(oIOIli[188])local looo0o=os.clock()l0il0I.charge:FireServer(true)task.wait(math.clamp(l1iOi1.castPower,0.05,(-458+459))*I11I0o.CHARGE_TIME)if not IloO1o.running then l0il0I.charge:FireServer(false)iOO1l0(oIOIli[189])return nil,oIOIli[190]end local olli10=math.clamp((os.clock()-looo0o)/I11I0o.CHARGE_TIME,(-106+106),(-212+213))local Ioo01o,o10OO0=pcall(function()return l0il0I.cast:InvokeServer(olli10,loOlll)end)if Ioo01o and type(o10OO0)==oIOIli[191]and o10OO0.ok and type(o10OO0.args)==oIOIli[192]and o10OO0.args.castId~=nil then iOO1l0(oIOIli[193])return o10OO0.args.castId end l0il0I.charge:FireServer(false)iOO1l0(oIOIli[194])return nil,o1IoO1(o10OO0,oIOIli[195])end local function o1iIol(IOoIoO)local oIoi1i=os.clock()while IloO1o.running do local IIOl1O=IloO1o.ev[IOoIoO]if IIOl1O then if IIOl1O.bite then return IIOl1O.bite end if IIOl1O.lost or IIOl1O.ended then return nil,oIOIli[196]end end if os.clock()-oIoi1i>l1iOi1.biteTimeout then return nil,oIOIli[197]end task.wait(0.05)end return nil,oIOIli[198]end local function o0O11l(oOll0O,olIi0I)local OlIi0O=olIi0I.window-(os.clock()-olIi0I.at)local i0lIiI=I1IlOi:NextNumber(l1iOi1.reactMin,math.max(l1iOi1.reactMin,math.min(l1iOi1.reactMax,olIi0I.window*0.6)))local I0o1o0=math.clamp(i0lIiI,(-124+124),math.max((-474+474),OlIi0O-(tonumber(I11I0o.LATENCY_GRACE)or 0.4)))if I0o1o0>(-451+451)then task.wait(I0o1o0)end if not IloO1o.running then return nil,oIOIli[199]end local I0I0iO,I0oo0i=pcall(function()return l0il0I.hook:InvokeServer(oOll0O)end)if I0I0iO and type(I0oo0i)==oIOIli[200]and I0oo0i.ok and type(I0oo0i.args)==oIOIli[201]and type(I0oo0i.args.params)==oIOIli[202]then return I0oo0i.args.params end return nil,o1IoO1(I0oo0i,oIOIli[203])end local function lliiII(I0O0Ol,o1ii1o)local olI1oo,ol1olI,lO0IlI=IOillo.STEP,IOillo.ACCEL,IOillo.DAMPING local iIillo=IOillo.maxSteps(o1ii1o)local iOiIoi,ll0Oil=l1iOi1.horizon,l1iOi1.horizonStep local I010o1=iIillo+iOiIoi+(-349+351)local IiilO1=table.create(I010o1,0.5)local i0IIIi=table.create(I010o1,0.3)local I11oiO=IOillo.new(o1ii1o)for liol0i=(-314+315),I010o1 do IOillo.step(I11oiO,false)if o1ii1o.v2 then IiilO1[liol0i]=I11oiO.shown i0IIIi[liol0i]=I11oiO.zs else IiilO1[liol0i]=I11oiO.fishPos i0IIIi[liol0i]=o1ii1o.zoneSize end end local llolI0=IOillo.new(o1ii1o)local iill1O=o1ii1o.waitFirst==true local I0I101={}local I0OIOl=false local IOoiIO=(-17+17)local l1loOi=nil local function llllIO()if iill1O and llolI0.steps==(-437+437)then return true end local I1OO10=llolI0.steps local lol1oi,oOOi0i=llolI0.zonePos,llolI0.zoneVel local liio0o,ilI1O1=math.huge,I0OIOl for OlIo00,iii0OI in ipairs({true,false})do for I0l11i=(-497+498),iOiIoi,ll0Oil do local ii0I11,iOi0lo,OOilIo=lol1oi,oOOi0i,(-470+470)for OOiIlI=(-466+466),iOiIoi-(-8+9)do local loI1O1=((OOiIlI<I0l11i)==iii0OI)iOi0lo=(iOi0lo+(loI1O1 and ol1olI or-ol1olI)*olI1oo)*lO0IlI ii0I11=ii0I11+iOi0lo*olI1oo local II10ll=i0IIIi[I1OO10+OOiIlI+(-15+16)]if ii0I11<(-55+55)then ii0I11,iOi0lo=(-403+403),(-352+352)elseif ii0I11>(-182+183)-II10ll then ii0I11,iOi0lo=(-150+151)-II10ll,(-330+330)end local IlOOio=math.abs(IiilO1[I1OO10+OOiIlI+(-117+118)]-(ii0I11+II10ll*0.5))-II10ll*0.5 if IlOOio>(-299+299)then OOilIo=OOilIo+IlOOio end end if iii0OI~=I0OIOl then OOilIo=OOilIo+1e-4 end if OOilIo<liio0o-1e-12 then liio0o=OOilIo ilI1O1=iii0OI end end end return ilI1O1 end local I1OlIi=Iollo1.Heartbeat:Connect(function(OIOlii)IOoiIO=IOoiIO+math.min(OIOlii,IOillo.MAX_FRAME)while IOoiIO>=olI1oo and l1loOi==nil do IOoiIO=IOoiIO-olI1oo local ollOII=llllIO()if ollOII~=I0OIOl and#I0I101<IOillo.MAX_TOGGLES then I0OIOl=ollOII table.insert(I0I101,llolI0.steps)end IOillo.step(llolI0,I0OIOl)if llolI0.broken then l1loOi=false elseif llolI0.progress>=(-149+150)then l1loOi=true elseif llolI0.progress<=(-268+268)or llolI0.steps>=iIillo then l1loOi=false end end end)iOO1l0(oIOIli[204])local o1oil1=false while l1loOi==nil do local oo1oII=IloO1o.ev[I0O0Ol]if not IloO1o.running or(oo1oII and oo1oII.lost)then o1oil1=true break end task.wait()end I1OlIi:Disconnect()if o1oil1 then iOO1l0(oIOIli[205])return nil,oIOIli[206]end IloO1o.caught=nil local l0loiO,l1i1iI=pcall(function()return l0il0I.result:InvokeServer(I0O0Ol,l1loOi,I0I101,llolI0.steps)end)iOO1l0(oIOIli[207])if not l0loiO or type(l1i1iI)~=oIOIli[208]or not l1i1iI.ok then return l1loOi,o1IoO1(l1i1iI,oIOIli[209])end return l1loOi,nil end local function IIOIiI()local I00O01=os.clock()while IloO1o.running and IloO1o.caught==nil and os.clock()-I00O01<(-66+69)do task.wait(0.05)end return IloO1o.caught end local function O011I0(O1ioOO)if type(O1ioOO)~=oIOIli[210]then return(-395+395)end local Oio1OI=tonumber(O1ioOO.price)if Oio1OI then return Oio1OI end local lo11oi,illii1=pcall(I0oOOO.catchPrice,O1ioOO)if lo11oi and type(illii1)==oIOIli[211]then return math.floor(illii1+0.5)end return(-276+276)end local function l1O10o(O1l1i1,lIIiOO)if not lIIiOO or lIIiOO.id==nil then return l1IIII(O1l1i1)end local Ooo1Il=O1l1i1:FindFirstChild(oIOIli[212])if Ooo1Il and l0il0I.releaseHeld and i1iIOI.ON~=false then local OlOo1l=Ooo1Il:GetAttribute(oIOIli[213])local I11io0=(tonumber(i1iIOI.CATCH_SHOW)or(-14+15))+0.05 if type(OlOo1l)==oIOIli[214]then local iOiOOi=I11io0-(workspace:GetServerTimeNow()-OlOo1l)if iOiOOi>(-386+386)and iOiOOi<(-414+416)then task.wait(iOiOOi)end else task.wait(I11io0)end if not IloO1o.running then return false,oIOIli[215]end local ll0010,l0O0I0=pcall(function()return l0il0I.releaseHeld:InvokeServer(oIOIli[216],lIIiOO.id)end)if ll0010 and(l0O0I0==nil or type(l0O0I0)~=oIOIli[217]or l0O0I0.ok~=false)then local O00011=os.clock()+0.8 while IloO1o.running and O1l1i1:FindFirstChild(oIOIli[218])and os.clock()<O00011 do task.wait(0.05)end if not O1l1i1:FindFirstChild(oIOIli[219])then return true end end end local i1i010,I0ol0i=l1IIII(O1l1i1)if not i1i010 then if I0ol0i==oIOIli[220]then local IiIliO,lol1Oo=O1llo1()if not IiIliO then return false,lol1Oo end i1i010,I0ol0i=l1IIII(O1l1i1)end if not i1i010 then return false,I0ol0i end end local ol00oi={lIIiOO.id}pcall(function()return l0il0I.bucket:InvokeServer(oIOIli[221],ol00oi)end)local iOoo0l,ilo00I=pcall(function()return l0il0I.bucket:InvokeServer(oIOIli[222],ol00oi)end)if iOoo0l and type(ilo00I)==oIOIli[223]and ilo00I.ok then return true end local l0oo1I=math.clamp(tonumber(oi1ii0.holdSeconds(lIIiOO))or 1.5,0.25,4.5)task.wait(l0oo1I)if not IloO1o.running then return false,oIOIli[224]end pcall(function()return l0il0I.bucket:InvokeServer(oIOIli[225],ol00oi)end)return true end local function o001Ii(i1io0O,iOIOI1,o0l1oi)if not l1iOi1.swapEnabled or not i1io0O or iOIOI1.id==nil or o0l1oi<=(-176+176)then return false,oIOIli[226]end local illliO=IooO01(i1io0O)if not illliO then return false,oIOIli[227]end if illliO.id==nil then return false,oIOIli[228]end if o0l1oi<=illliO.price then return false,oIOIli[229]end if tostring(illliO.id)==tostring(iOIOI1.id)then return false,oIOIli[230]end if not ooi1oi then ooi1oi=true iool0l((oIOIli[231]):format(#loiiiI(i1io0O),illliO.price))end for o11ilI,oliool in ipairs(l1iOi1.swapActions)do local iOIol0,OI0o1i=pcall(function()return l0il0I.bucket:InvokeServer(oliool,iOIOI1.id,illliO.id)end)if iOIol0 and(OI0o1i==nil or type(OI0o1i)~=oIOIli[232]or OI0o1i.ok~=false)then task.wait(0.35)local IiI010=false for O0ll0l,ii0li0 in ipairs(loiiiI(i1io0O))do if tostring(ii0li0.id)==tostring(illliO.id)then IiI010=true break end end if not IiI010 then iOO1l0(oIOIli[233])return true end end end return false,oIOIli[234]end local function i0010l(Oll0l0,l1IlIO)local ill1i1=o1OoOo.Species and o1OoOo.Species[l1IlIO.species]local OI1i1l=false if ill1i1 and ill1i1.illegal then OI1i1l=true if I11I0o.Illegal and I11I0o.Illegal.ASK==oIOIli[235]then OI1i1l=ill1i1.protected==true end end local oo0Ol1=l1iOi1.illegalChoice if OI1i1l then if ill1i1.protected and I11I0o.Illegal and I11I0o.Illegal.PROTECTED_RELEASE_ONLY then oo0Ol1=oIOIli[236]end pcall(function()return l0il0I.illegal:InvokeServer(l1IlIO.id,oo0Ol1)end)end local l0I001=os.clock()while IloO1o.running and not Oll0l0:FindFirstChild(oIOIli[237])and os.clock()-l0I001<1.5 do task.wait(0.1)end if OI1i1l and oo0Ol1==oIOIli[238]and not Oll0l0:FindFirstChild(oIOIli[239])then return true end local o0lOOI=O011I0(l1IlIO)local ool0Oo=ilii01()local illI1O=ool0Oo~=nil and ioilOl(ool0Oo)if ool0Oo and o0lOOI>(-429+429)then local IolOI0=o001Ii(ool0Oo,l1IlIO,o0lOOI)if IolOI0 then IloO1o.swapped=IloO1o.swapped+(-23+24)IloO1o.crateFull=ioilOl(ool0Oo)IlIO0o()iool0l((oIOIli[240]):format(tostring(l1IlIO.species),o0lOOI))return true end end if illI1O then IloO1o.crateFull=true if not O0io10()then local i11Oii=l1IIII(Oll0l0)if i11Oii then IlIO0o()return true end end local llOio0,olI11o=l1O10o(Oll0l0,l1IlIO)if llOio0 then IloO1o.discarded=IloO1o.discarded+(-184+185)IlIO0o()iool0l((oIOIli[241]):format(tostring(l1IlIO.species),o0lOOI))return true end return false,olI11o end IloO1o.crateFull=false if l1iOi1.minKeepPrice>(-19+19)and o0lOOI<l1iOi1.minKeepPrice then local iOOOiI,i0liOl=l1O10o(Oll0l0,l1IlIO)if iOOOiI then IloO1o.discarded=IloO1o.discarded+(-4+5)IlIO0o()iool0l((oIOIli[242]):format(tostring(l1IlIO.species),o0lOOI,l1iOi1.minKeepPrice))return true end return false,i0liOl end local O1O1O1,o1il1o=l1IIII(Oll0l0)if not O1O1O1 and o1il1o==oIOIli[243]then local o0o1oI,I0O1IO=O1llo1()if not o0o1oI then if I0O1IO==oIOIli[244]then IloO1o.crateFull=true local iooiIO,I1i1oO=l1O10o(Oll0l0,l1IlIO)if iooiIO then IloO1o.discarded=IloO1o.discarded+(-363+364)IlIO0o()return true end return false,I1i1oO end return false,I0O1IO end return l1IIII(Oll0l0)end return O1O1O1,o1il1o end local function oO110O()pcall(function()return l0il0I.cancel:InvokeServer()end)end local function IlIilI()local oOOOIO,ooioIl,IilOlo=OllOo0()if not oOOOIO then task.wait((-445+446))return oIOIli[245],oIOIli[246]end if liOl0O:GetAttribute(o11o1O.ATTR_ON or oIOIli[247])==true then return oIOIli[248],oIOIli[249]end if not IloO1o.startPos then IloO1o.startPos=IilOlo.Position local lOol1l=ilii01()IloO1o.fishedOnBoat=lOol1l~=nil and llilIo.onBoat(oOOOIO,lOol1l)or false end if l1iOi1.driftStop>(-393+393)and(IilOlo.Position-IloO1o.startPos).Magnitude>l1iOi1.driftStop then IloO1o.startPos=IilOlo.Position iool0l(oIOIli[250])end local oI01iI,oOi00I=l1IIII(oOOOIO)if not oI01iI then if oOi00I==oIOIli[251]then local O10IIo=oOOOIO:FindFirstChild(oIOIli[252])local oiO001=O10IIo and(O10IIo:GetAttribute(oIOIli[253])or O10IIo:GetAttribute(oIOIli[254]))if l0il0I.releaseHeld then pcall(function()return l0il0I.releaseHeld:InvokeServer(oIOIli[255],oiO001)end)end if O10IIo then pcall(function()return l0il0I.bucket:InvokeServer(oIOIli[256],{oiO001})end)end task.wait(0.6)return oIOIli[257],oIOIli[258]elseif oOi00I==oIOIli[259]then local ooOI1l,iOI01O=O1llo1()if ooOI1l then IloO1o.crateFull=false oI01iI,oOi00I=l1IIII(oOOOIO)if not oI01iI and oOi00I~=oIOIli[260]then return oIOIli[261],oOi00I end elseif iOI01O==oIOIli[262]then IloO1o.crateFull=true IlIO0o()else return oIOIli[263],iOI01O end else return oIOIli[264],oOi00I end end oOOOIO,ooioIl,IilOlo=OllOo0()if not oOOOIO then return oIOIli[265],oIOIli[266]end if not iol1OO(oOOOIO,ooioIl)then return oIOIli[267],oIOIli[268]end local OIOl00,OO1oII=OIIol0(oOOOIO,IilOlo)if not OIOl00 then if OO1oII==oIOIli[269]then return oIOIli[270]end return oIOIli[271],OO1oII end IloO1o.castId=OIOl00 IloO1o.ev={[OIOl00]={}}local I10I1O,OoIoO1=o1iIol(OIOl00)if not I10I1O then if OoIoO1==oIOIli[272]then IloO1o.lostCount=IloO1o.lostCount+(-420+421)iOO1l0(oIOIli[273])return oIOIli[274]end if OoIoO1==oIOIli[275]then oO110O()iOO1l0(oIOIli[276])return oIOIli[277],OoIoO1 end return oIOIli[278]end local OIIIo0,iI1Iil=o0O11l(OIOl00,I10I1O)if not OIIIo0 then if iI1Iil~=oIOIli[279]then oO110O()iOO1l0(oIOIli[280])return oIOIli[281],iI1Iil end return oIOIli[282]end local IlI10o,oO1l0i=lliiII(OIOl00,OIIIo0)if IlI10o==nil then return oIOIli[283]end if not IlI10o then IloO1o.lostCount=IloO1o.lostCount+(-138+139)iool0l(oIOIli[284]..tostring(oO1l0i or oIOIli[285])..oIOIli[286])return oIOIli[287]end if oO1l0i then return oIOIli[288],oO1l0i end local Oli0O1=IIOIiI()if not Oli0O1 then return oIOIli[289],oIOIli[290]end IloO1o.fish=IloO1o.fish+(-279+280)IlIO0o()iool0l((oIOIli[291]):format(tostring(Oli0O1.species),IloO1o.fish,IloO1o.lostCount))local IilOII,I1l10l=i0010l(oOOOIO,Oli0O1)if not IilOII then return oIOIli[292],I1l10l end return oIOIli[293]end local function Ill0IO()if IloO1o.phase==oIOIli[294]then l0il0I.charge:FireServer(false)elseif IloO1o.phase==oIOIli[295]then oO110O()end iOO1l0(oIOIli[296])end local function OoOioi()local OoOoi1=(-188+188)while IloO1o.running do local lioIo1,lolIIO,oi0IlI=pcall(IlIilI)if not lioIo1 then lolIIO,oi0IlI=oIOIli[297],tostring(lolIIO)end if not IloO1o.running then break end if lolIIO==oIOIli[298]then OoOoi1=OoOoi1+(-333+334)IloO1o.lastMsg=tostring(oi0IlI)IlIO0o()task.wait(math.min((-125+126)+OoOoi1*0.6,(-190+196)))else OoOoi1=(-474+474)if IloO1o.lastMsg then IloO1o.lastMsg=nil IlIO0o()end end task.wait(l1iOi1.castGap)end IloO1o.running=false Ill0IO()IlIO0o()end local function Iii1OI()if IloO1o.running then return end if liOl0O:GetAttribute(o11o1O.ATTR_ON or oIOIli[299])==true then iool0l(oIOIli[300],true)return end IloO1o.running=true IloO1o.startPos=nil IloO1o.fishedOnBoat=false IloO1o.caught=nil IloO1o.ev={}IloO1o.lastMsg=nil IlIO0o()iool0l(oIOIli[301],true)task.spawn(OoOioi)end local function o0llII()if IloO1o.running then IloO1o.running=false IlIO0o()iool0l(oIOIli[302],true)end end local function ol0i00()local l10oOl=os.clock()if l10oOl-lO0Oo1<0.35 then return end lO0Oo1=l10oOl if IloO1o.running then o0llII()else Iii1OI()end end local function lillO0()IloO1o.running=false for ili1ii,I0o1I0 in ipairs(iI10I0)do pcall(function()I0o1I0:Disconnect()end)end table.clear(iI10I0)if I1Ooo1 then pcall(function()I1Ooo1:Destroy()end)I1Ooo1=nil end ll1iII.__autofish=nil end IiIoOO(ol0i00)table.insert(iI10I0,O0oliI.InputBegan:Connect(function(OoOol0,loi0Oo)if loi0Oo then return end if OoOol0.KeyCode==l1iOi1.toggleKey then ol0i00()end end))ll1iII.__autofish={start=Iii1OI,stop=o0llII,destroy=lillO0,cfg=l1iOi1,state=IloO1o}iool0l(oIOIli[303]..l1iOi1.toggleKey.Name..oIOIli[304],true)
+--!nocheck
+-- autofish.lua : client-side auto fishing loop (v2)
+-- v2 changes:
+--   * UI is draggable (drag the header bar) + clamped to the screen, custom position is kept
+--   * the loop NEVER stops by itself any more (no auto-OFF): the ON/OFF button only changes
+--     when YOU click it. Errors are shown in the status line and retried with backoff
+--   * pouring into the boat crate re-anchors the fishing spot instead of tripping the drift
+--     guard -> keeps fishing after stowing fish on the boat
+--   * crate full -> keeps fishing: swaps out a cheaper fish if the new one is worth more,
+--     otherwise stores/discards and continues
+--   * new "swap" toggle + live cheapest-crate-price readout
+-- v3 changes:
+--   * price filter resolves through five fallbacks (held tool attr -> catch table ->
+--     FishMath (two shapes) -> species base) so a shape move never fires a fire-sale
+--   * unknown prices keep the fish by default (CFG.unknownPriceKeeps)
+--   * keepSpecies / tossSpecies manual overrides
+--   * price gate runs BEFORE swap and crate-full: cheap fish never take a slot
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+
+local LocalPlayer = Players.LocalPlayer
+local env = (typeof(getgenv) == "function" and getgenv()) or _G
+
+if env.__autofish then
+    pcall(env.__autofish.destroy)
+end
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Config = Shared:WaitForChild("Config")
+
+local Remotes = require(Shared:WaitForChild("Remotes"))
+local ReelSim = require(Shared:WaitForChild("ReelSim"))
+local CastRules = require(Shared:WaitForChild("CastRules"))
+local BoatHold = require(Shared:WaitForChild("BoatHold"))
+local FishMath = require(Shared:WaitForChild("FishMath"))
+local ReleaseRules = require(Shared:WaitForChild("ReleaseRules"))
+local Fishing = require(Config:WaitForChild("Fishing"))
+local FishCfg = require(Config:WaitForChild("Fish"))
+local AutoFish = require(Config:WaitForChild("AutoFish"))
+local BoatCfg = require(Config:WaitForChild("Boat"))
+local ReleaseFish = require(Config:WaitForChild("ReleaseFish"))
+
+local CFG = {
+    toggleKey = Enum.KeyCode.F6,
+    castPower = tonumber(AutoFish.POWER) or 0.65,
+    reactMax = tonumber(AutoFish.REACT) or 0.55,
+    reactMin = 0.25,
+    driftStop = tonumber(AutoFish.DRIFT_STOP) or 14,
+    heldWait = tonumber(AutoFish.HELD_WAIT) or 25,
+    castGap = (tonumber(Fishing.CAST_COOLDOWN) or 1) + 0.15,
+    biteTimeout = 60,
+    illegalChoice = "Release",
+    horizon = 30,
+    horizonStep = 2,
+    -- discard caught fish below this price (0 disables). compare is strictly less-than.
+    minKeepPrice = 200,
+    -- when the price cannot be resolved, do NOT discard (protects you from a 0-price fire sale)
+    unknownPriceKeeps = true,
+    -- species that are never discarded by the price filter, regardless of price
+    keepSpecies = {
+        -- ["GoldenCatfish"] = true,
+    },
+    -- species that are always discarded, regardless of price (still respects unknownPriceKeeps)
+    tossSpecies = {
+        -- ["Boot"] = true,
+    },
+    -- swap a cheaper fish out of the boat crate when the new catch is worth more
+    swapEnabled = true,
+    -- candidate bucket-remote actions used for the swap; the first one the server accepts wins
+    swapActions = { "Swap", "SwapCrate", "CrateSwap", "SwapFish", "Replace" },
+}
+
+local function remote(name, optional)
+    local r = Remotes.get(name)
+    if not optional then
+        assert(r, "autofish: missing remote " .. name)
+    end
+    return r
+end
+
+local R = {
+    cast = remote("CastLine"),
+    hook = remote("HookFish"),
+    result = remote("MinigameResult"),
+    cancel = remote("CancelCast"),
+    charge = remote("FishCharge"),
+    event = remote("FishingEvent"),
+    bucket = remote("FishBucket"),
+    illegal = remote("IllegalChoice"),
+    releaseHeld = remote("ReleaseHeldFish", true),
+}
+
+local S = {
+    running = false,
+    phase = "idle",
+    castId = nil,
+    ev = {},
+    caught = nil,
+    startPos = nil,
+    fishedOnBoat = false,
+    fish = 0,
+    lostCount = 0,
+    discarded = 0,
+    swapped = 0,
+    crateFull = false,
+    lastMsg = nil,
+}
+local conns = {}
+local rng = Random.new()
+
+local uiGui, uiCard, uiDot, uiStroke, uiTitle, uiSub, uiToggleBtn, uiPriceBox, uiSwapBtn, uiCrateLabel
+local lastToggleAt = 0
+local probeDone = false
+
+-- ---------------------------------------------------------------------------
+-- small helpers
+-- ---------------------------------------------------------------------------
+
+local function bucketCounts()
+    local cnt = tonumber(LocalPlayer:GetAttribute("BucketCount")) or 0
+    local cap = tonumber(LocalPlayer:GetAttribute("BucketCap")) or 0
+    return cnt, cap
+end
+
+local function isBucketFull()
+    local cnt, cap = bucketCounts()
+    return cap > 0 and cnt >= cap
+end
+
+local function myBoat()
+    local folder = workspace:FindFirstChild(BoatCfg.FOLDER_NAME or "Vehicles")
+    if not folder then
+        return nil
+    end
+    local host = LocalPlayer:GetAttribute("PartyBoatHost")
+    local ownerId = (type(host) == "number" and host ~= 0) and host or LocalPlayer.UserId
+    local direct = folder:FindFirstChild("Boat_" .. tostring(ownerId))
+    if direct and direct:IsA("Model") and direct.PrimaryPart and direct:GetAttribute("Sunk") == nil then
+        return direct
+    end
+    for _, v in ipairs(folder:GetChildren()) do
+        if v:IsA("Model")
+            and v:GetAttribute("OwnerUserId") == ownerId
+            and v:GetAttribute("Sunk") == nil
+            and v.PrimaryPart
+        then
+            local vt = v:GetAttribute("VehicleType")
+            if vt ~= nil and (BoatCfg.BOAT_KINDS[vt] == true or vt == BoatCfg.VEHICLE_TYPE) then
+                return v
+            end
+        end
+    end
+    return nil
+end
+
+local function crateCounts(boat)
+    if not boat then
+        return 0, 0, true
+    end
+    local ok, info = pcall(BoatHold.read, boat)
+    if not ok or type(info) ~= "table" then
+        return 0, 0, true
+    end
+    return tonumber(info.n) or 0, tonumber(info.cap) or 0, info.lifted == true
+end
+
+local function isCrateFull(boat)
+    local n, cap = crateCounts(boat)
+    return cap > 0 and n >= cap
+end
+
+local function boatCratesOf(boat)
+    local list = {}
+    if not boat then
+        return list
+    end
+    for _, v in ipairs(boat:GetChildren()) do
+        if v:IsA("Model") and (v.Name == "BoatCrate" or string.match(v.Name, "^BoatCrate%d+$")) then
+            local idx = v:GetAttribute("CrateIndex") or tonumber(string.match(v.Name, "%d+$")) or 1
+            local part = v.PrimaryPart or v:FindFirstChildWhichIsA("BasePart", true)
+            if part then
+                table.insert(list, { model = v, index = idx, part = part })
+            end
+        end
+    end
+    table.sort(list, function(a, b)
+        return a.index < b.index
+    end)
+    return list
+end
+
+local function normalizeItem(v)
+    if type(v) ~= "table" then
+        return nil
+    end
+    local id = v.id or v.Id or v.uid or v.UID or v.fishId or v.FishId or v.UniqueId
+    local price = tonumber(v.price or v.Price or v.value or v.Value or v.worth or v.Worth)
+    local species = v.species or v.Species or v.fish or v.Fish or v.name or v.Name
+    if id == nil and price == nil then
+        return nil
+    end
+    return { id = id, price = price or 0, species = species }
+end
+
+-- best-effort read of what is inside the boat crates (several possible storage shapes)
+local function crateItems(boat)
+    local out = {}
+    if not boat then
+        return out
+    end
+    local sources = {}
+    for _, key in ipairs({ "CrateItems", "CrateFish", "Crate", "CrateContents", "BoatCrateItems" }) do
+        local v = boat:GetAttribute(key)
+        if type(v) == "table" then
+            table.insert(sources, v)
+        end
+    end
+    for _, c in ipairs(boatCratesOf(boat)) do
+        for _, key in ipairs({ "Items", "Fish", "Contents", "CrateItems", "FishList" }) do
+            local v = c.model:GetAttribute(key)
+            if type(v) == "table" then
+                table.insert(sources, v)
+            end
+        end
+        for _, child in ipairs(c.model:GetChildren()) do
+            if child:IsA("Model") or child:IsA("Folder") then
+                local it = normalizeItem({
+                    id = child:GetAttribute("FishId") or child:GetAttribute("Id") or child.Name,
+                    price = child:GetAttribute("Price") or child:GetAttribute("Value"),
+                    species = child:GetAttribute("Species") or child.Name,
+                })
+                if it then
+                    table.insert(out, it)
+                end
+            end
+        end
+    end
+    for _, src in ipairs(sources) do
+        for k, v in pairs(src) do
+            local it = normalizeItem(v)
+            if it then
+                if it.id == nil then
+                    it.id = k
+                end
+                table.insert(out, it)
+            end
+        end
+    end
+    return out
+end
+
+local function cheapestCrateItem(boat)
+    local best
+    for _, it in ipairs(crateItems(boat)) do
+        if it.price and it.price > 0 and (not best or it.price < best.price) then
+            best = it
+        end
+    end
+    return best
+end
+
+-- ---------------------------------------------------------------------------
+-- UI
+-- ---------------------------------------------------------------------------
+
+local function updateUI()
+    if not uiGui then
+        return
+    end
+    local on = S.running
+    local accent = on and Color3.fromRGB(34, 197, 94) or Color3.fromRGB(239, 68, 68)
+    uiDot.BackgroundColor3 = accent
+    uiStroke.Color = accent
+    uiTitle.Text = on and "AUTO FISH: ON" or "AUTO FISH: OFF"
+    uiTitle.TextColor3 = on and Color3.fromRGB(220, 252, 231) or Color3.fromRGB(254, 226, 226)
+
+    if uiToggleBtn then
+        uiToggleBtn.BackgroundColor3 = on and Color3.fromRGB(220, 38, 38) or Color3.fromRGB(22, 163, 74)
+        uiToggleBtn.Text = on and ("ปิดสคริป (OFF) [" .. CFG.toggleKey.Name .. "]")
+            or ("เปิดสคริป (ON) [" .. CFG.toggleKey.Name .. "]")
+    end
+
+    if uiSwapBtn then
+        uiSwapBtn.Text = CFG.swapEnabled and "สลับปลาแพงกว่า: เปิด" or "สลับปลาแพงกว่า: ปิด"
+        uiSwapBtn.BackgroundColor3 = CFG.swapEnabled and Color3.fromRGB(37, 99, 235)
+            or Color3.fromRGB(51, 65, 85)
+    end
+
+    local bCnt, bCap = bucketCounts()
+    local boat = myBoat()
+    local cCnt, cCap = crateCounts(boat)
+    uiSub.Text = ("%s • ถัง %d/%d • ลัง %d/%d"):format(tostring(S.phase), bCnt, bCap, cCnt, cCap)
+
+    if uiCrateLabel then
+        local parts = { "ทิ้ง " .. S.discarded, "สลับ " .. S.swapped }
+        if CFG.minKeepPrice > 0 then
+            table.insert(parts, "ตัดราคา <$" .. tostring(CFG.minKeepPrice))
+        else
+            table.insert(parts, "ตัดราคา: ปิด")
+        end
+        if cCap > 0 and cCnt >= cCap then
+            table.insert(parts, "ลังเต็ม→ตกต่อ")
+        else
+            local cheap = boat and cheapestCrateItem(boat)
+            if cheap then
+                table.insert(parts, "ถูกสุด $" .. tostring(cheap.price))
+            end
+        end
+        if S.lastMsg then
+            table.insert(parts, "!" .. tostring(S.lastMsg))
+        end
+        uiCrateLabel.Text = table.concat(parts, " • ")
+    end
+end
+
+local function setPhase(phase)
+    S.phase = phase
+    updateUI()
+end
+
+local function getUiParent()
+    if typeof(gethui) == "function" then
+        local ok, root = pcall(gethui)
+        if ok and root then
+            return root
+        end
+    end
+    return LocalPlayer:FindFirstChildOfClass("PlayerGui") or LocalPlayer:WaitForChild("PlayerGui", 5)
+end
+
+local function makeDraggable(card, handle)
+    local dragging = false
+    local dragStart, startPos, moveConn
+
+    local function finish()
+        dragging = false
+        if moveConn then
+            moveConn:Disconnect()
+            moveConn = nil
+        end
+    end
+
+    handle.InputBegan:Connect(function(input)
+        if input.UserInputType ~= Enum.UserInputType.MouseButton1
+            and input.UserInputType ~= Enum.UserInputType.Touch
+        then
+            return
+        end
+        dragging = true
+        dragStart = input.Position
+        startPos = card.Position
+        if moveConn then
+            moveConn:Disconnect()
+        end
+        moveConn = input.Changed:Connect(function()
+            if input.UserInputState == Enum.UserInputState.End then
+                finish()
+            end
+        end)
+    end)
+
+    table.insert(
+        conns,
+        UserInputService.InputChanged:Connect(function(input)
+            if not dragging then
+                return
+            end
+            if input.UserInputType ~= Enum.UserInputType.MouseMovement
+                and input.UserInputType ~= Enum.UserInputType.Touch
+            then
+                return
+            end
+            local delta = input.Position - dragStart
+            local cam = workspace.CurrentCamera
+            local vp = (cam and cam.ViewportSize) or Vector2.new(1280, 720)
+            local size = card.AbsoluteSize
+            local w = size.X > 0 and size.X or 248
+            local h = size.Y > 0 and size.Y or 178
+            local nx = startPos.X.Offset + delta.X
+            local ny = startPos.Y.Offset + delta.Y
+            local right = vp.X + nx
+            local left = right - w
+            if left < 0 then
+                nx = nx + (-left)
+            end
+            if right > vp.X then
+                nx = nx - (right - vp.X)
+            end
+            if ny < 0 then
+                ny = 0
+            end
+            if ny + h > vp.Y then
+                ny = vp.Y - h
+            end
+            card.Position = UDim2.new(startPos.X.Scale, nx, startPos.Y.Scale, ny)
+        end)
+    )
+end
+
+local function createUI(onToggle)
+    local parent = getUiParent()
+    if not parent then
+        return
+    end
+    local old = parent:FindFirstChild("AutoFishStatusUI")
+    if old then
+        pcall(function()
+            old:Destroy()
+        end)
+    end
+
+    local gui = Instance.new("ScreenGui")
+    gui.Name = "AutoFishStatusUI"
+    gui.ResetOnSpawn = false
+    gui.IgnoreGuiInset = true
+    gui.DisplayOrder = 100
+    -- keep the window where the user dragged it
+    gui:SetAttribute("PosX", nil)
+
+    local card = Instance.new("Frame")
+    card.Name = "Card"
+    card.AnchorPoint = Vector2.new(1, 0)
+    card.Position = UDim2.new(1, -16, 0, 16)
+    card.Size = UDim2.fromOffset(248, 178)
+    card.BackgroundColor3 = Color3.fromRGB(18, 22, 29)
+    card.BackgroundTransparency = 0.08
+    card.Active = true
+    card.Parent = gui
+
+    local corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(0, 10)
+    corner.Parent = card
+
+    local stroke = Instance.new("UIStroke")
+    stroke.Thickness = 1.5
+    stroke.Parent = card
+
+    -- drag handle (header)
+    local header = Instance.new("Frame")
+    header.Name = "Header"
+    header.BackgroundTransparency = 1
+    header.Size = UDim2.new(1, 0, 0, 28)
+    header.Active = true
+    header.Parent = card
+
+    local dot = Instance.new("Frame")
+    dot.Name = "Dot"
+    dot.Position = UDim2.new(0, 12, 0, 8)
+    dot.Size = UDim2.fromOffset(12, 12)
+    dot.BorderSizePixel = 0
+    dot.Parent = header
+
+    local dotCorner = Instance.new("UICorner")
+    dotCorner.CornerRadius = UDim.new(1, 0)
+    dotCorner.Parent = dot
+
+    local title = Instance.new("TextLabel")
+    title.Name = "Title"
+    title.BackgroundTransparency = 1
+    title.Position = UDim2.new(0, 32, 0, 4)
+    title.Size = UDim2.new(1, -70, 0, 20)
+    title.Font = Enum.Font.GothamBold
+    title.TextSize = 14
+    title.TextXAlignment = Enum.TextXAlignment.Left
+    title.Parent = header
+
+    local dragHint = Instance.new("TextLabel")
+    dragHint.Name = "DragHint"
+    dragHint.BackgroundTransparency = 1
+    dragHint.AnchorPoint = Vector2.new(1, 0)
+    dragHint.Position = UDim2.new(1, -10, 0, 5)
+    dragHint.Size = UDim2.fromOffset(34, 18)
+    dragHint.Font = Enum.Font.GothamBold
+    dragHint.TextSize = 11
+    dragHint.Text = "⣿ ลาก"
+    dragHint.TextColor3 = Color3.fromRGB(120, 132, 150)
+    dragHint.TextXAlignment = Enum.TextXAlignment.Right
+    dragHint.Parent = header
+
+    local sub = Instance.new("TextLabel")
+    sub.Name = "Sub"
+    sub.BackgroundTransparency = 1
+    sub.Position = UDim2.new(0, 12, 0, 30)
+    sub.Size = UDim2.new(1, -24, 0, 15)
+    sub.Font = Enum.Font.Gotham
+    sub.TextSize = 11
+    sub.TextColor3 = Color3.fromRGB(170, 178, 192)
+    sub.TextXAlignment = Enum.TextXAlignment.Left
+    sub.Parent = card
+
+    local toggleBtn = Instance.new("TextButton")
+    toggleBtn.Name = "ToggleBtn"
+    toggleBtn.Position = UDim2.new(0, 12, 0, 48)
+    toggleBtn.Size = UDim2.new(1, -24, 0, 28)
+    toggleBtn.BorderSizePixel = 0
+    toggleBtn.Font = Enum.Font.GothamBold
+    toggleBtn.TextSize = 12
+    toggleBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    toggleBtn.AutoButtonColor = true
+    toggleBtn.Parent = card
+
+    local toggleCorner = Instance.new("UICorner")
+    toggleCorner.CornerRadius = UDim.new(0, 7)
+    toggleCorner.Parent = toggleBtn
+
+    local priceLabel = Instance.new("TextLabel")
+    priceLabel.Name = "PriceLabel"
+    priceLabel.BackgroundTransparency = 1
+    priceLabel.Position = UDim2.new(0, 12, 0, 82)
+    priceLabel.Size = UDim2.new(0, 126, 0, 24)
+    priceLabel.Font = Enum.Font.GothamMedium
+    priceLabel.TextSize = 12
+    priceLabel.Text = "ทิ้งปลาที่ราคา <"
+    priceLabel.TextColor3 = Color3.fromRGB(215, 222, 234)
+    priceLabel.TextXAlignment = Enum.TextXAlignment.Left
+    priceLabel.Parent = card
+
+    local priceBox = Instance.new("TextBox")
+    priceBox.Name = "PriceBox"
+    priceBox.Position = UDim2.new(1, -104, 0, 82)
+    priceBox.Size = UDim2.fromOffset(92, 24)
+    priceBox.BackgroundColor3 = Color3.fromRGB(30, 36, 46)
+    priceBox.BorderSizePixel = 0
+    priceBox.ClearTextOnFocus = false
+    priceBox.Font = Enum.Font.GothamBold
+    priceBox.TextSize = 12
+    priceBox.Text = tostring(CFG.minKeepPrice)
+    priceBox.PlaceholderText = "0 = ปิด"
+    priceBox.TextColor3 = Color3.fromRGB(248, 250, 252)
+    priceBox.Parent = card
+
+    local boxCorner = Instance.new("UICorner")
+    boxCorner.CornerRadius = UDim.new(0, 6)
+    boxCorner.Parent = priceBox
+
+    local boxStroke = Instance.new("UIStroke")
+    boxStroke.Thickness = 1
+    boxStroke.Color = Color3.fromRGB(71, 85, 105)
+    boxStroke.Parent = priceBox
+
+    local swapBtn = Instance.new("TextButton")
+    swapBtn.Name = "SwapBtn"
+    swapBtn.Position = UDim2.new(0, 12, 0, 112)
+    swapBtn.Size = UDim2.new(1, -24, 0, 26)
+    swapBtn.BorderSizePixel = 0
+    swapBtn.Font = Enum.Font.GothamBold
+    swapBtn.TextSize = 12
+    swapBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    swapBtn.Text = "สลับปลาแพงกว่า: เปิด"
+    swapBtn.Parent = card
+
+    local swapCorner = Instance.new("UICorner")
+    swapCorner.CornerRadius = UDim.new(0, 7)
+    swapCorner.Parent = swapBtn
+
+    local crateLabel = Instance.new("TextLabel")
+    crateLabel.Name = "CrateLabel"
+    crateLabel.BackgroundTransparency = 1
+    crateLabel.Position = UDim2.new(0, 12, 0, 143)
+    crateLabel.Size = UDim2.new(1, -24, 0, 26)
+    crateLabel.Font = Enum.Font.Gotham
+    crateLabel.TextSize = 11
+    crateLabel.TextWrapped = true
+    crateLabel.Text = "-"
+    crateLabel.TextColor3 = Color3.fromRGB(150, 160, 176)
+    crateLabel.TextXAlignment = Enum.TextXAlignment.Left
+    crateLabel.TextYAlignment = Enum.TextYAlignment.Top
+    crateLabel.Parent = card
+
+    table.insert(
+        conns,
+        toggleBtn.MouseButton1Click:Connect(function()
+            onToggle()
+        end)
+    )
+
+    table.insert(
+        conns,
+        swapBtn.MouseButton1Click:Connect(function()
+            CFG.swapEnabled = not CFG.swapEnabled
+            updateUI()
+        end)
+    )
+
+    table.insert(
+        conns,
+        priceBox.FocusLost:Connect(function()
+            local n = tonumber(priceBox.Text)
+            if n and n >= 0 then
+                CFG.minKeepPrice = math.floor(math.min(n, 1e9))
+            end
+            priceBox.Text = tostring(CFG.minKeepPrice)
+            updateUI()
+        end)
+    )
+
+    gui.Parent = parent
+    uiGui, uiCard, uiDot, uiStroke, uiTitle, uiSub, uiToggleBtn, uiPriceBox, uiSwapBtn, uiCrateLabel =
+        gui, card, dot, stroke, title, sub, toggleBtn, priceBox, swapBtn, crateLabel
+
+    makeDraggable(card, header)
+    updateUI()
+end
+
+-- ---------------------------------------------------------------------------
+-- generic helpers
+-- ---------------------------------------------------------------------------
+
+local function say(msg, toast)
+    print("[autofish] " .. msg)
+    if toast then
+        local gui = LocalPlayer:FindFirstChildOfClass("PlayerGui")
+        local ns = gui and gui:FindFirstChild("NS_UI")
+        local fn = ns and ns:FindFirstChild("Toast")
+        if fn and fn:IsA("BindableFunction") then
+            pcall(fn.Invoke, fn, "[autofish] " .. msg)
+        end
+    end
+end
+
+local function reasonOf(reply, default)
+    if type(reply) == "table" and reply.key then
+        return tostring(reply.key)
+    end
+    return default
+end
+
+local function actor()
+    local ch = LocalPlayer.Character
+    local hum = ch and ch:FindFirstChildOfClass("Humanoid")
+    local root = ch and ch:FindFirstChild("HumanoidRootPart")
+    if hum and root and root:IsA("BasePart") and hum.Health > 0 then
+        return ch, hum, root
+    end
+    return nil
+end
+
+local function flatDist(a, b)
+    return Vector2.new(a.X - b.X, a.Z - b.Z).Magnitude
+end
+
+local function toolWith(container, attr)
+    if not container then
+        return nil
+    end
+    for _, v in ipairs(container:GetChildren()) do
+        if v:IsA("Tool") and v:GetAttribute(attr) ~= nil then
+            return v
+        end
+    end
+    return nil
+end
+
+local function bestRodIn(container, currentBest, currentLevel)
+    if not container then
+        return currentBest, currentLevel
+    end
+    for _, v in ipairs(container:GetChildren()) do
+        if v:IsA("Tool") then
+            local raw = v:GetAttribute("RodLevel")
+            if raw ~= nil then
+                local lvl = tonumber(raw) or 0
+                if lvl > currentLevel then
+                    currentBest = v
+                    currentLevel = lvl
+                end
+            end
+        end
+    end
+    return currentBest, currentLevel
+end
+
+local function ensureRod(ch, hum)
+    local best, bestLvl = nil, -math.huge
+    best, bestLvl = bestRodIn(ch, best, bestLvl)
+    best, bestLvl = bestRodIn(LocalPlayer:FindFirstChildOfClass("Backpack"), best, bestLvl)
+    if not best then
+        return nil
+    end
+    if best.Parent == ch then
+        return best
+    end
+    hum:EquipTool(best)
+    local t0 = os.clock()
+    while best.Parent ~= ch and os.clock() - t0 < 2 do
+        task.wait(0.05)
+    end
+    if best.Parent == ch then
+        return best
+    end
+    return nil
+end
+
+local function ensureBucket(ch, hum)
+    local held = toolWith(ch, "FishBucketItem")
+    if held then
+        return held
+    end
+    local tool = toolWith(LocalPlayer:FindFirstChildOfClass("Backpack"), "FishBucketItem")
+    if not tool then
+        return nil
+    end
+    hum:EquipTool(tool)
+    local t0 = os.clock()
+    while tool.Parent ~= ch and os.clock() - t0 < 2 do
+        task.wait(0.05)
+    end
+    if tool.Parent == ch then
+        return tool
+    end
+    return nil
+end
+
+local function hasBucket(ch)
+    return toolWith(ch, "FishBucketItem") ~= nil
+        or toolWith(LocalPlayer:FindFirstChildOfClass("Backpack"), "FishBucketItem") ~= nil
+end
+
+-- events keyed by castId, so a Bite that lands before CastLine returns is not lost
+table.insert(
+    conns,
+    R.event.OnClientEvent:Connect(function(kind, data)
+        if type(data) ~= "table" then
+            data = {}
+        end
+        if kind == "Caught" then
+            if type(data.fish) == "table" then
+                S.caught = data.fish
+            end
+            return
+        end
+        local id = data.castId
+        if id == nil then
+            return
+        end
+        local e = S.ev[id]
+        if not e then
+            e = {}
+            S.ev[id] = e
+        end
+        if kind == "Bite" then
+            e.bite = { window = tonumber(data.window) or Fishing.REACTION_WINDOW, at = os.clock() }
+        elseif kind == "Lost" then
+            e.lost = true
+        elseif kind == "Ended" then
+            e.ended = true
+        end
+    end)
+)
+
+table.insert(
+    conns,
+    LocalPlayer:GetAttributeChangedSignal("BucketCount"):Connect(updateUI)
+)
+
+-- ---------------------------------------------------------------------------
+-- movement
+-- ---------------------------------------------------------------------------
+
+local function walkDirect(ch, hum, root, goal, stopDist, timeout)
+    local t0 = os.clock()
+    local lastPos = root.Position
+    local stuckAt = os.clock()
+    hum:MoveTo(goal)
+    while S.running and os.clock() - t0 < timeout do
+        if hum.Health <= 0 then
+            return false, "DEAD"
+        end
+        if flatDist(root.Position, goal) <= stopDist then
+            hum:MoveTo(root.Position)
+            return true
+        end
+        if os.clock() - stuckAt > 0.6 then
+            if (root.Position - lastPos).Magnitude < 0.8 then
+                hum.Jump = true
+            end
+            lastPos = root.Position
+            stuckAt = os.clock()
+            hum:MoveTo(goal)
+        end
+        task.wait(0.1)
+    end
+    return false, "WALK_TIMEOUT"
+end
+
+-- ---------------------------------------------------------------------------
+-- storage
+-- ---------------------------------------------------------------------------
+
+local function pourToCrate(boat)
+    if not boat or not boat.Parent then
+        return false, "NO_BOAT"
+    end
+    local ch, hum, root = actor()
+    if not ch then
+        return false, "NO_CHARACTER"
+    end
+
+    setPhase("pouring")
+    if not ensureBucket(ch, hum) then
+        setPhase("idle")
+        return false, "NO_BUCKET"
+    end
+
+    local crates = boatCratesOf(boat)
+    local targetPart = (crates[1] and crates[1].part) or boat.PrimaryPart
+    if targetPart and flatDist(root.Position, targetPart.Position) > 6 then
+        walkDirect(ch, hum, root, targetPart.Position + Vector3.new(0, 2, 0), 5, 12)
+    end
+    task.wait(0.15)
+
+    local t0 = os.clock()
+    local lastKey = nil
+    while S.running and isBucketFull() and not isCrateFull(boat) and os.clock() - t0 < 15 do
+        if not ensureBucket(ch, hum) then
+            setPhase("idle")
+            return false, "NO_BUCKET"
+        end
+        local before = bucketCounts()
+        local ok, reply = pcall(function()
+            return R.bucket:InvokeServer("Pour")
+        end)
+        if ok and type(reply) == "table" and not reply.ok and reply.key then
+            lastKey = tostring(reply.key)
+            if reply.key == "CRATE_FULL" or reply.key == "BOAT_CRATE_FULL" then
+                break
+            end
+        end
+        local waitEnd = os.clock() + 2
+        while S.running and os.clock() < waitEnd do
+            if bucketCounts() < before or isCrateFull(boat) then
+                break
+            end
+            task.wait(0.1)
+        end
+        updateUI()
+        task.wait(0.2)
+    end
+
+    setPhase("idle")
+    if isCrateFull(boat) then
+        return false, "CRATE_FULL"
+    end
+    if isBucketFull() then
+        return false, lastKey or "POUR_INCOMPLETE"
+    end
+    return true
+end
+
+-- returns the held fish into the bucket; false + reason when it cannot
+local function stow(ch)
+    local t0 = os.clock()
+    while S.running do
+        local held = ch:FindFirstChild("HeldFish")
+        if not held or ch:FindFirstChild("HeldFishGone") then
+            return true
+        end
+        if held:GetAttribute("BucketOk") ~= true then
+            return false, "HELD_NOT_BUCKETABLE"
+        end
+        if not hasBucket(ch) then
+            return false, "NO_BUCKET"
+        end
+        if isBucketFull() then
+            return false, "BUCKET_FULL"
+        end
+        local ok, reply = pcall(function()
+            return R.bucket:InvokeServer("Put")
+        end)
+        if ok and type(reply) == "table" and not reply.ok and reply.key and reply.key ~= "TOO_FAST" then
+            return false, tostring(reply.key)
+        end
+        if os.clock() - t0 > CFG.heldWait then
+            return false, "HELD_TIMEOUT"
+        end
+        task.wait(0.45)
+    end
+    return false, "stopped"
+end
+
+-- dumps a bucket into the boat crate; returns true when the bucket is no longer full
+local function handleFullStorage()
+    if not isBucketFull() then
+        return true
+    end
+    local boat = myBoat()
+    if not boat then
+        return false, "BUCKET_FULL_NO_BOAT"
+    end
+    if isCrateFull(boat) then
+        return false, "CRATE_FULL"
+    end
+
+    local okPour, whyPour = pourToCrate(boat)
+    if not okPour then
+        return false, whyPour or "POUR_FAILED"
+    end
+
+    -- walk back to where we were fishing (the drift guard re-anchors if this fails,
+    -- so a failed walk never stops the loop any more)
+    local ch, hum, root = actor()
+    if ch and root and S.startPos and not S.fishedOnBoat and flatDist(root.Position, S.startPos) > 4 then
+        walkDirect(ch, hum, root, S.startPos, 4, 12)
+    end
+
+    local ch2, hum2 = actor()
+    if ch2 and hum2 then
+        ensureRod(ch2, hum2)
+    end
+    return true
+end
+
+-- ---------------------------------------------------------------------------
+-- fishing cycle
+-- ---------------------------------------------------------------------------
+
+local function castLine(ch, root)
+    local why = CastRules.why(LocalPlayer, ch, nil, CastRules.nearHole(root.Position))
+    if why then
+        return nil, tostring(why)
+    end
+
+    local look = root.CFrame.LookVector
+    local flat = Vector3.new(look.X, 0, look.Z)
+    local aim = flat.Magnitude > 0.001 and flat.Unit or Vector3.new(0, 0, -1)
+    aim = CastRules.aimFor(LocalPlayer, ch, aim)
+
+    setPhase("charging")
+    local t0 = os.clock()
+    R.charge:FireServer(true)
+    task.wait(math.clamp(CFG.castPower, 0.05, 1) * Fishing.CHARGE_TIME)
+    if not S.running then
+        R.charge:FireServer(false)
+        setPhase("idle")
+        return nil, "stopped"
+    end
+
+    local power = math.clamp((os.clock() - t0) / Fishing.CHARGE_TIME, 0, 1)
+    local ok, reply = pcall(function()
+        return R.cast:InvokeServer(power, aim)
+    end)
+    if ok and type(reply) == "table" and reply.ok and type(reply.args) == "table" and reply.args.castId ~= nil then
+        setPhase("cast")
+        return reply.args.castId
+    end
+
+    R.charge:FireServer(false)
+    setPhase("idle")
+    return nil, reasonOf(reply, "CAST_FAILED")
+end
+
+local function waitBite(castId)
+    local t0 = os.clock()
+    while S.running do
+        local e = S.ev[castId]
+        if e then
+            if e.bite then
+                return e.bite
+            end
+            if e.lost or e.ended then
+                return nil, "LOST"
+            end
+        end
+        if os.clock() - t0 > CFG.biteTimeout then
+            return nil, "BITE_TIMEOUT"
+        end
+        task.wait(0.05)
+    end
+    return nil, "stopped"
+end
+
+local function hookFish(castId, bite)
+    local remaining = bite.window - (os.clock() - bite.at)
+    local react = rng:NextNumber(CFG.reactMin, math.max(CFG.reactMin, math.min(CFG.reactMax, bite.window * 0.6)))
+    local delay = math.clamp(react, 0, math.max(0, remaining - (tonumber(Fishing.LATENCY_GRACE) or 0.4)))
+    if delay > 0 then
+        task.wait(delay)
+    end
+    if not S.running then
+        return nil, "stopped"
+    end
+    local ok, reply = pcall(function()
+        return R.hook:InvokeServer(castId)
+    end)
+    if ok and type(reply) == "table" and reply.ok and type(reply.args) == "table" and type(reply.args.params) == "table" then
+        return reply.args.params
+    end
+    return nil, reasonOf(reply, "HOOK_FAILED")
+end
+
+-- Plays the reel minigame in real time on the game's own ReelSim.
+local function fight(castId, params)
+    local STEP, ACCEL, DAMPING = ReelSim.STEP, ReelSim.ACCEL, ReelSim.DAMPING
+    local maxSteps = ReelSim.maxSteps(params)
+    local H, KS = CFG.horizon, CFG.horizonStep
+
+    local n = maxSteps + H + 2
+    local shown = table.create(n, 0.5)
+    local zone = table.create(n, 0.3)
+    local ghost = ReelSim.new(params)
+    for i = 1, n do
+        ReelSim.step(ghost, false)
+        if params.v2 then
+            shown[i] = ghost.shown
+            zone[i] = ghost.zs
+        else
+            shown[i] = ghost.fishPos
+            zone[i] = params.zoneSize
+        end
+    end
+
+    local sim = ReelSim.new(params)
+    local forceFirst = params.waitFirst == true
+    local toggles = {}
+    local holding = false
+    local acc = 0
+    local outcome = nil
+
+    local function decide()
+        if forceFirst and sim.steps == 0 then
+            return true
+        end
+        local i = sim.steps
+        local pos0, vel0 = sim.zonePos, sim.zoneVel
+        local bestCost, bestFirst = math.huge, holding
+        for _, first in ipairs({ true, false }) do
+            for k = 1, H, KS do
+                local pos, vel, cost = pos0, vel0, 0
+                for j = 0, H - 1 do
+                    local hh = ((j < k) == first)
+                    vel = (vel + (hh and ACCEL or -ACCEL) * STEP) * DAMPING
+                    pos = pos + vel * STEP
+                    local z = zone[i + j + 1]
+                    if pos < 0 then
+                        pos, vel = 0, 0
+                    elseif pos > 1 - z then
+                        pos, vel = 1 - z, 0
+                    end
+                    local d = math.abs(shown[i + j + 1] - (pos + z * 0.5)) - z * 0.5
+                    if d > 0 then
+                        cost = cost + d
+                    end
+                end
+                if first ~= holding then
+                    cost = cost + 1e-4
+                end
+                if cost < bestCost - 1e-12 then
+                    bestCost = cost
+                    bestFirst = first
+                end
+            end
+        end
+        return bestFirst
+    end
+
+    local hb = RunService.Heartbeat:Connect(function(dt)
+        acc = acc + math.min(dt, ReelSim.MAX_FRAME)
+        while acc >= STEP and outcome == nil do
+            acc = acc - STEP
+            local want = decide()
+            if want ~= holding and #toggles < ReelSim.MAX_TOGGLES then
+                holding = want
+                table.insert(toggles, sim.steps)
+            end
+            ReelSim.step(sim, holding)
+            if sim.broken then
+                outcome = false
+            elseif sim.progress >= 1 then
+                outcome = true
+            elseif sim.progress <= 0 or sim.steps >= maxSteps then
+                outcome = false
+            end
+        end
+    end)
+
+    setPhase("reeling")
+    local aborted = false
+    while outcome == nil do
+        local e = S.ev[castId]
+        if not S.running or (e and e.lost) then
+            aborted = true
+            break
+        end
+        task.wait()
+    end
+    hb:Disconnect()
+
+    if aborted then
+        setPhase("idle")
+        return nil, "ABORTED"
+    end
+
+    S.caught = nil
+    local ok, reply = pcall(function()
+        return R.result:InvokeServer(castId, outcome, toggles, sim.steps)
+    end)
+    setPhase("idle")
+    if not ok or type(reply) ~= "table" or not reply.ok then
+        return outcome, reasonOf(reply, "RESULT_REJECTED")
+    end
+    return outcome, nil
+end
+
+local function awaitCatch()
+    local t0 = os.clock()
+    while S.running and S.caught == nil and os.clock() - t0 < 3 do
+        task.wait(0.05)
+    end
+    return S.caught
+end
+
+-- resolves a coin price from a caught-fish table. tries the common shapes, then
+-- FishMath.catchPrice (both number and table returns), then the species base price.
+-- returns 0 when nothing is resolvable.
+local speciesPriceCache = {}
+local function fishPrice(fish)
+    if type(fish) ~= "table" then
+        return 0
+    end
+
+    for _, k in ipairs({ "price", "Price", "value", "Value", "worth", "Worth", "sellPrice" }) do
+        local v = tonumber(fish[k])
+        if v and v > 0 then
+            return math.floor(v + 0.5)
+        end
+    end
+
+    local ok, calc = pcall(FishMath.catchPrice, fish)
+    if ok then
+        if type(calc) == "number" and calc > 0 then
+            return math.floor(calc + 0.5)
+        elseif type(calc) == "table" then
+            for _, k in ipairs({ "price", "Price", "value", "Value", "worth" }) do
+                local v = tonumber(calc[k])
+                if v and v > 0 then
+                    return math.floor(v + 0.5)
+                end
+            end
+        end
+    end
+
+    ok, calc = pcall(FishMath.catchPrice, fish.species, fish.weight, fish)
+    if ok and type(calc) == "number" and calc > 0 then
+        return math.floor(calc + 0.5)
+    end
+
+    local sp = fish.species and FishCfg.Species and FishCfg.Species[fish.species]
+    if sp then
+        if speciesPriceCache[fish.species] then
+            return speciesPriceCache[fish.species]
+        end
+        for _, k in ipairs({ "price", "Price", "basePrice", "value", "Value", "worth" }) do
+            local v = tonumber(sp[k])
+            if v and v > 0 then
+                speciesPriceCache[fish.species] = math.floor(v + 0.5)
+                return speciesPriceCache[fish.species]
+            end
+        end
+    end
+
+    return 0
+end
+
+-- pulls a price hint off the held-fish tool (server usually attaches it before the event)
+local function heldPriceHint(ch, fish)
+    local held = ch and ch:FindFirstChild("HeldFish")
+    if not held then
+        return 0
+    end
+    for _, k in ipairs({ "Price", "Value", "SellPrice", "Worth" }) do
+        local v = tonumber(held:GetAttribute(k))
+        if v and v > 0 then
+            return math.floor(v + 0.5)
+        end
+    end
+    local hid = held:GetAttribute("FishId") or held:GetAttribute("Id")
+    if hid ~= nil and fish and fish.id ~= nil and tostring(hid) ~= tostring(fish.id) then
+        return 0
+    end
+    return 0
+end
+
+-- decides whether this catch should be thrown back. returns keep|discard, reason, price.
+local function shouldDiscardByPrice(fish, price)
+    if CFG.keepSpecies and fish.species and CFG.keepSpecies[fish.species] then
+        return false, "KEEP_SPECIES", price
+    end
+    if CFG.tossSpecies and fish.species and CFG.tossSpecies[fish.species] then
+        if price > 0 or not CFG.unknownPriceKeeps then
+            return true, "TOSS_SPECIES", price
+        end
+        return false, "UNKNOWN_PRICE_KEEP", price
+    end
+    if CFG.minKeepPrice <= 0 then
+        return false, "FILTER_OFF", price
+    end
+    if price <= 0 then
+        if CFG.unknownPriceKeeps then
+            return false, "UNKNOWN_PRICE_KEEP", price
+        end
+        return true, "UNKNOWN_PRICE_DISCARD", price
+    end
+    if price < CFG.minKeepPrice then
+        return true, "PRICE_LOW", price
+    end
+    return false, "PRICE_OK", price
+end
+
+local function discardCaughtFish(ch, fish)
+    if not fish or fish.id == nil then
+        return stow(ch)
+    end
+
+    local held = ch:FindFirstChild("HeldFish")
+    if held and R.releaseHeld and ReleaseFish.ON ~= false then
+        local t0 = held:GetAttribute("HeldT0")
+        local minAge = (tonumber(ReleaseFish.CATCH_SHOW) or 1) + 0.05
+        if type(t0) == "number" then
+            local waitSec = minAge - (workspace:GetServerTimeNow() - t0)
+            if waitSec > 0 and waitSec < 2 then
+                task.wait(waitSec)
+            end
+        else
+            task.wait(minAge)
+        end
+        if not S.running then
+            return false, "stopped"
+        end
+        local okRel, repRel = pcall(function()
+            return R.releaseHeld:InvokeServer("Release", fish.id)
+        end)
+        if okRel and (repRel == nil or type(repRel) ~= "table" or repRel.ok ~= false) then
+            local goneAt = os.clock() + 0.8
+            while S.running and ch:FindFirstChild("HeldFish") and os.clock() < goneAt do
+                task.wait(0.05)
+            end
+            if not ch:FindFirstChild("HeldFish") then
+                return true
+            end
+        end
+    end
+
+    -- Fallback: put into bucket then discard from bucket
+    local okStow, whyStow = stow(ch)
+    if not okStow then
+        if whyStow == "BUCKET_FULL" then
+            local okHandle, whyHandle = handleFullStorage()
+            if not okHandle then
+                return false, whyHandle
+            end
+            okStow, whyStow = stow(ch)
+        end
+        if not okStow then
+            return false, whyStow
+        end
+    end
+
+    local ids = { fish.id }
+    pcall(function()
+        return R.bucket:InvokeServer("DiscardHold", ids)
+    end)
+    local okDisc, repDisc = pcall(function()
+        return R.bucket:InvokeServer("Discard", ids)
+    end)
+    if okDisc and type(repDisc) == "table" and repDisc.ok then
+        return true
+    end
+
+    local holdSec = math.clamp(tonumber(ReleaseRules.holdSeconds(fish)) or 1.5, 0.25, 4.5)
+    task.wait(holdSec)
+    if not S.running then
+        return false, "stopped"
+    end
+    pcall(function()
+        return R.bucket:InvokeServer("Discard", ids)
+    end)
+    return true
+end
+
+-- Try to trade the new fish for the cheapest fish already sitting in the boat crate.
+-- Best effort: the crate contents are read from whatever attribute/child shape the game
+-- exposes, and the swap action is probed on the bucket remote. Falls back silently to
+-- the normal pour/discard path when nothing readable/useful is found.
+local function trySwapIntoBoat(boat, fish, price)
+    if not CFG.swapEnabled or not boat or fish.id == nil or price <= 0 then
+        return false, "SKIP"
+    end
+    local cheap = cheapestCrateItem(boat)
+    if not cheap then
+        return false, "NO_CRATE_DATA"
+    end
+    if cheap.id == nil then
+        return false, "NO_ITEM_ID"
+    end
+    if price <= cheap.price then
+        return false, "NOT_WORTH"
+    end
+    if tostring(cheap.id) == tostring(fish.id) then
+        return false, "SAME_ID"
+    end
+
+    if not probeDone then
+        probeDone = true
+        say(("crate items readable: %d (cheapest $%d)"):format(#crateItems(boat), cheap.price))
+    end
+
+    for _, action in ipairs(CFG.swapActions) do
+        local ok, reply = pcall(function()
+            return R.bucket:InvokeServer(action, fish.id, cheap.id)
+        end)
+        if ok and (reply == nil or type(reply) ~= "table" or reply.ok ~= false) then
+            task.wait(0.35)
+            local stillThere = false
+            for _, it in ipairs(crateItems(boat)) do
+                if tostring(it.id) == tostring(cheap.id) then
+                    stillThere = true
+                    break
+                end
+            end
+            if not stillThere then
+                setPhase("idle")
+                return true
+            end
+        end
+    end
+    return false, "SWAP_UNSUPPORTED"
+end
+
+local function resolveCatch(ch, fish)
+    -- illegal handling first: protected / illegal species must go through IllegalChoice,
+    -- and a Release there is final -- the price filter never sees it.
+    local species = FishCfg.Species and FishCfg.Species[fish.species]
+    local ask = false
+    if species and species.illegal then
+        ask = true
+        if Fishing.Illegal and Fishing.Illegal.ASK == "protected" then
+            ask = species.protected == true
+        end
+    end
+    local choice = CFG.illegalChoice
+    if ask then
+        if species.protected and Fishing.Illegal and Fishing.Illegal.PROTECTED_RELEASE_ONLY then
+            choice = "Release"
+        end
+        pcall(function()
+            return R.illegal:InvokeServer(fish.id, choice)
+        end)
+    end
+
+    local t0 = os.clock()
+    while S.running and not ch:FindFirstChild("HeldFish") and os.clock() - t0 < 1.5 do
+        task.wait(0.1)
+    end
+    if ask and choice == "Release" and not ch:FindFirstChild("HeldFish") then
+        return true
+    end
+
+    -- price: attribute on the held tool first, table second, then species fallback
+    local price = heldPriceHint(ch, fish)
+    if price <= 0 then
+        price = fishPrice(fish)
+    end
+    if price > 0 and fish.price ~= price then
+        fish.price = price
+    end
+
+    local toss, whyToss = shouldDiscardByPrice(fish, price)
+
+    -- 1) the price filter is the first gate: cheap fish never take up crate space
+    if toss then
+        local okDisc, whyDisc = discardCaughtFish(ch, fish)
+        if okDisc then
+            S.discarded = S.discarded + 1
+            updateUI()
+            say(("discarded %s ($%d, %s)"):format(tostring(fish.species), price, tostring(whyToss)))
+            return true
+        end
+        return false, whyDisc
+    end
+
+    local boat = myBoat()
+    local crateFull = boat ~= nil and isCrateFull(boat)
+
+    -- 2) crate has a cheaper fish inside and the new one is worth more -> swap
+    if boat and price > 0 then
+        local swapped = trySwapIntoBoat(boat, fish, price)
+        if swapped then
+            S.swapped = S.swapped + 1
+            S.crateFull = isCrateFull(boat)
+            updateUI()
+            say(("swapped in %s ($%d)"):format(tostring(fish.species), price))
+            return true
+        end
+    end
+
+    -- 3) crate full -> keep fishing: stow into the bucket if room, else discard
+    if crateFull then
+        S.crateFull = true
+        if not isBucketFull() then
+            local okStow = stow(ch)
+            if okStow then
+                updateUI()
+                return true
+            end
+        end
+        local okDisc, whyDisc = discardCaughtFish(ch, fish)
+        if okDisc then
+            S.discarded = S.discarded + 1
+            updateUI()
+            say(("crate full -> discarded %s ($%d)"):format(tostring(fish.species), price))
+            return true
+        end
+        return false, whyDisc
+    end
+    S.crateFull = false
+
+    -- 4) normal path
+    local okStow, whyStow = stow(ch)
+    if not okStow and whyStow == "BUCKET_FULL" then
+        local okHandle, whyHandle = handleFullStorage()
+        if not okHandle then
+            if whyHandle == "CRATE_FULL" then
+                S.crateFull = true
+                local okDisc, whyDisc = discardCaughtFish(ch, fish)
+                if okDisc then
+                    S.discarded = S.discarded + 1
+                    updateUI()
+                    return true
+                end
+                return false, whyDisc
+            end
+            return false, whyHandle
+        end
+        return stow(ch)
+    end
+    return okStow, whyStow
+end
+
+local function cancelCast()
+    pcall(function()
+        return R.cancel:InvokeServer()
+    end)
+end
+
+-- one full cycle; returns "ok" or "retry", reason  (never "stop" - the loop only stops
+-- when the user turns it off)
+local function cycle()
+    local ch, hum, root = actor()
+    if not ch then
+        task.wait(1)
+        return "retry", "NO_CHARACTER"
+    end
+    if LocalPlayer:GetAttribute(AutoFish.ATTR_ON or "AutoFishOn") == true then
+        return "retry", "game auto-fish is ON"
+    end
+
+    if not S.startPos then
+        S.startPos = root.Position
+        local b = myBoat()
+        S.fishedOnBoat = b ~= nil and BoatHold.onBoat(ch, b) or false
+    end
+
+    -- drift guard: re-anchor instead of stopping (the boat moves, walk-backs can fail)
+    if CFG.driftStop > 0 and (root.Position - S.startPos).Magnitude > CFG.driftStop then
+        S.startPos = root.Position
+        say("re-anchored fishing spot")
+    end
+
+    local okStow, whyStow = stow(ch)
+    if not okStow then
+        if whyStow == "HELD_NOT_BUCKETABLE" then
+            local held = ch:FindFirstChild("HeldFish")
+            local hid = held and (held:GetAttribute("FishId") or held:GetAttribute("Id"))
+            if R.releaseHeld then
+                pcall(function()
+                    return R.releaseHeld:InvokeServer("Release", hid)
+                end)
+            end
+            if held then
+                pcall(function()
+                    return R.bucket:InvokeServer("DiscardHold", { hid })
+                end)
+            end
+            task.wait(0.6)
+            return "retry", "held fish not bucketable"
+        elseif whyStow == "BUCKET_FULL" then
+            local okHandle, whyHandle = handleFullStorage()
+            if okHandle then
+                S.crateFull = false
+                okStow, whyStow = stow(ch)
+                if not okStow and whyStow ~= "BUCKET_FULL" then
+                    return "retry", whyStow
+                end
+            elseif whyHandle == "CRATE_FULL" then
+                -- crate is full: keep fishing, catches get swapped/discarded in resolveCatch
+                S.crateFull = true
+                updateUI()
+            else
+                return "retry", whyHandle
+            end
+        else
+            return "retry", whyStow
+        end
+    end
+
+    ch, hum, root = actor()
+    if not ch then
+        return "retry", "NO_CHARACTER"
+    end
+
+    if not ensureRod(ch, hum) then
+        return "retry", "no rod in backpack"
+    end
+
+    local castId, whyCast = castLine(ch, root)
+    if not castId then
+        if whyCast == "stopped" then
+            return "ok"
+        end
+        return "retry", whyCast
+    end
+    S.castId = castId
+    S.ev = { [castId] = {} }
+
+    local bite, whyBite = waitBite(castId)
+    if not bite then
+        if whyBite == "LOST" then
+            S.lostCount = S.lostCount + 1
+            setPhase("idle")
+            return "ok"
+        end
+        if whyBite == "BITE_TIMEOUT" then
+            cancelCast()
+            setPhase("idle")
+            return "retry", whyBite
+        end
+        return "ok"
+    end
+
+    local params, whyHook = hookFish(castId, bite)
+    if not params then
+        if whyHook ~= "stopped" then
+            cancelCast()
+            setPhase("idle")
+            return "retry", whyHook
+        end
+        return "ok"
+    end
+
+    local won, whyFight = fight(castId, params)
+    if won == nil then
+        return "ok"
+    end
+    if not won then
+        S.lostCount = S.lostCount + 1
+        say("fish got away (" .. tostring(whyFight or "fight lost") .. ")")
+        return "ok"
+    end
+    if whyFight then
+        return "retry", whyFight
+    end
+
+    local fish = awaitCatch()
+    if not fish then
+        return "retry", "NO_CATCH_EVENT"
+    end
+    S.fish = S.fish + 1
+    updateUI()
+    say(("caught %s (#%d, lost %d)"):format(tostring(fish.species), S.fish, S.lostCount))
+
+    local okCatch, whyCatch = resolveCatch(ch, fish)
+    if not okCatch then
+        return "retry", whyCatch
+    end
+    return "ok"
+end
+
+local function cleanup()
+    if S.phase == "charging" then
+        R.charge:FireServer(false)
+    elseif S.phase == "cast" then
+        cancelCast()
+    end
+    setPhase("idle")
+end
+
+-- the loop ends only when S.running is cleared by the user (start/stop button or hotkey)
+local function run()
+    local fails = 0
+    while S.running do
+        local ok, status, why = pcall(cycle)
+        if not ok then
+            status, why = "retry", tostring(status)
+        end
+        if not S.running then
+            break
+        end
+        if status == "retry" then
+            fails = fails + 1
+            S.lastMsg = tostring(why)
+            updateUI()
+            task.wait(math.min(1 + fails * 0.6, 6))
+        else
+            fails = 0
+            if S.lastMsg then
+                S.lastMsg = nil
+                updateUI()
+            end
+        end
+        task.wait(CFG.castGap)
+    end
+    S.running = false
+    cleanup()
+    updateUI()
+end
+
+local function start()
+    if S.running then
+        return
+    end
+    if LocalPlayer:GetAttribute(AutoFish.ATTR_ON or "AutoFishOn") == true then
+        say("the game's own auto-fish is on, turn it off first", true)
+        return
+    end
+    S.running = true
+    S.startPos = nil
+    S.fishedOnBoat = false
+    S.caught = nil
+    S.ev = {}
+    S.lastMsg = nil
+    updateUI()
+    say("on", true)
+    task.spawn(run)
+end
+
+local function stop()
+    if S.running then
+        S.running = false
+        updateUI()
+        say("off", true)
+    end
+end
+
+-- only the user flips this, with a debounce so a double click cannot toggle twice
+local function toggle()
+    local now = os.clock()
+    if now - lastToggleAt < 0.35 then
+        return
+    end
+    lastToggleAt = now
+    if S.running then
+        stop()
+    else
+        start()
+    end
+end
+
+local function destroy()
+    S.running = false
+    for _, c in ipairs(conns) do
+        pcall(function()
+            c:Disconnect()
+        end)
+    end
+    table.clear(conns)
+    if uiGui then
+        pcall(function()
+            uiGui:Destroy()
+        end)
+        uiGui = nil
+    end
+    env.__autofish = nil
+end
+
+createUI(toggle)
+
+table.insert(
+    conns,
+    UserInputService.InputBegan:Connect(function(input, processed)
+        if processed then
+            return
+        end
+        if input.KeyCode == CFG.toggleKey then
+            toggle()
+        end
+    end)
+)
+
+env.__autofish = { start = start, stop = stop, destroy = destroy, cfg = CFG, state = S }
+say("loaded v3, " .. CFG.toggleKey.Name .. " toggles", true)
